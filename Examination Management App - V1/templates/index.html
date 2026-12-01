@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="eng">
+
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Exam Management</title>
 	<link rel="stylesheet" type="text/css" href="/static/css/index.css">
 </head>
+
 <body>
 
-<div class="container">
-	<div class="heading">
-		<h1>Exam Management</h1>
+	<div class="container">
+		<div class="heading">
+			<h1>Exam Management</h1>
+		</div>
+		<div class="contents">
+			<p>Select Your Role </p>
+			<a href="{{ url_for('admin_login') }}"> <button type="button">Admin</button> </a>
+			<a href="{{ url_for('examiner_login') }}"> <button type="button">Examiner</button> </a>
+			<a href="{{ url_for('student_login') }}"> <button type="button">Student</button> </a>
+		</div>
 	</div>
-	<div class="contents">
-		<p>Select Your Role </p>
-		<button href="#">Admin</button>
-		<button href="#">Examiner</button>
-		<button href="#">Student</button>
-	</div>
-</div>
-
 
 </body>
+
 </html>
