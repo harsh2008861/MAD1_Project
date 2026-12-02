@@ -3,23 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="/static/css/admin_login.css">
+
     <title>Admin Login </title>
 </head>
 <body>
+    <div class="container">
     <h2>Admin Login</h2>
     <form method="post">
+        <div>
         <label for="username">Username:</label>
-        <input type="text" name="username" id="username">
-
+        <input type="text" name="username" id="username" placeholder="Username">
+            </div>
+            <div>
         <label for="password">Password:</label>
-        <input type="text" name="password" id="password">
-
-        <input type="reset" value="Reset">
-        <button type="submit" name="action" value="submit_login">Submit</button>
-        
+        <input type="text" name="password" id="password" placeholder="Password">
+       </div>
+                <div>
+                    <button type="submit" name="action" value="submit_login">Submit</button>
+        <button type="reset" >Reset </button>
+        </div>
         <h6>{{error}}</h6>
     </form>
-    
+    </div>
     
 </body>
 </html>

@@ -28,6 +28,7 @@ def main():
 # admin login page redirection 
 @app.route('/admin/login', methods=['GET','POST'])
 def admin_login():
+
 	# getting the values from the admin login form 
 	if request.method == 'POST':
 
@@ -62,7 +63,7 @@ def admin_dashboard():
 # logout feature for the admin 
 @app.route("/admin_logout")
 def admin_logout():
-	session.pop("admin_id",None)
+	session.pop("admin_id")
 	return redirect(url_for("admin_login"))
 
 
