@@ -1,6 +1,6 @@
 #This is the main python file which will act like the server also 
 #importing the important framework Flask from python 
-from flask import Flask, render_template, request, url_for, redirect,session
+from flask import Flask, render_template, request, url_for, redirect, session
 from models import *
 
 #defining the flask app object 
@@ -16,7 +16,6 @@ app.secret_key = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a
 db.init_app(app)
 
 
-
 # The first decor that is referring to the templates folder and rendering the index.html (the first impression)
 @app.route('/')
 def main():
@@ -24,14 +23,14 @@ def main():
 
 
 
-# Getting into the admin ... 
+#  admin section ... 
+
 # admin login page redirection 
 @app.route('/admin/login', methods=['GET','POST'])
 def admin_login():
 
 	# getting the values from the admin login form 
 	if request.method == 'POST':
-
 		if request.form.get('action') == 'submit_login':
 			u_name = request.form.get('username').strip()
 			key = request.form.get('password').strip()
@@ -43,13 +42,14 @@ def admin_login():
 				session["admin_id"] = i.user_id
 				return redirect(url_for("admin_dashboard"))
 				# return render_template('admin_dashboard.html', name=u_name)
-		return 'invalid credentials', 401
+		# return 'invalid credentials', 401
+		# return redirect(url_for('admin_login'),error=f'Invalid User Credentials')
+	return render_template("admin_login.html", error='Invalid Credentials')
 
-	# if form not submitted show this page 
-	return render_template("admin_login.html")
 
 
 # forwarding user if the login credentials at admin_login page are correct 
+# admin dashboard 
 @app.route("/admin/dashboard", methods=['GET','POST'])
 def admin_dashboard():
 	if "admin_id" not in session:
@@ -75,25 +75,135 @@ def admin_logout():
 
 
 
+# Examiner Section 
 
-
-@app.route("/examiner/login")
+@app.route("/examiner/login", methods=['GET','POST'])
 def examiner_login():
-	return f'This is examiner login page'
+	# if form submitted
+	if request.method == 'POST':
+		username = request.form['username']
+		password = request.form['password']
 
-@app.route("/students/login")
+		# checking thsese credentials on the table 
+		examin_row = Examiner.query.all()
+		for i in examin_row:
+			if (i.username == username) and (i.password == password):
+				session['examiner_id'] = i.id
+				return redirect(url_for('examiner_dashboard' , username=i.name))
+
+	# for the get method return thid 
+	return render_template('examiner_login.html')
+
+
+
+# Examiner Resistration
+@app.route("/examiner/register", methods=['GET','POST'])
+def examiner_register():
+
+	# checking if form submitted then store the information of the examiner 
+	if request.method == 'POST':
+		name = request.form['name']
+		email = request.form['email']
+		department = request.form['department']
+		user_name = request.form['username']
+		pass_key = request.form['password']
+	
+	# adding the data
+		new_examin = Examiner(name=name,email=email,department=department,username=user_name,password=pass_key)
+		db.session.add(new_examin)
+		db.session.commit()
+	#returning to the login page after registration done 
+		return redirect(url_for('examiner_login'))
+
+	# fot http get method set the register form page 
+	return render_template('examiner_register_form.html')
+
+
+
+
+@app.route('/examiner/dashboard/<username>')
+def examiner_dashboard(username):
+	# checking the presence of the session key
+	if 'examiner_id' not in session:
+		return redirect(url_for('examiner_login'))
+
+	return render_template('examiner_dashboard.html',username=username)
+
+
+
+
+
+
+
+
+
+
+
+# Students Section 
+
+# Student login 
+@app.route("/students/login", methods=['GET','POST'])
 def student_login():
-	return f'This is students login page'
+
+	# # checking if form is submittedi as student login 
+	if request.method == 'POST':
+		user_name = request.form['username']		
+		pass_key = request.form['password']
+
+	# 	# checking this userid and password for the students in list 
+		students = Student.query.all()
+		for i in students: 
+			if (i.username == user_name) and (i.password == pass_key):
+				session['student_id'] = i.id
+				return redirect(url_for('student_dashboard',username=i.name))
+		return f'Invalid user',404
+
+	# # render this login page for http get method
+	return render_template('student_login.html')
 
 
 
 
+# student register if not have a username and password
+@app.route('/students/register', methods=['GET','POST'])
+def student_register():
+	# checking if form is submitted 
+	if request.method == 'POST':
+		name = request.form['name']
+		email = request.form['email']
+		number = request.form['number']
+		username = request.form['username']
+		password = request.form.get('password')
+
+	# Adding the details to the table 
+		new_obj = Student(name=name, email=email, number=number,username=username, password=password)
+		db.session.add(new_obj)
+		db.session.commit()
+	# returning to the login page after register
+		return redirect(url_for("student_login"))
+
+# rendering the form page if the request is get method
+	return render_template('student_register_form.html')
+
+
+# Dashboard for the student 
+@app.route('/students/dashboard/<username>',methods=['POST','GET'])
+def student_dashboard(username):
+	# checking if the user in session 
+	if 'student_id' not in session:
+		return redirect(url_for("student_login"))
+
+	return render_template('student_dashboard.html', name = username)
+	
 
 
 
+# Logout for the student
 
-
-
+@app.route("/student_logout")
+def student_logout():
+	session.pop('student_id')
+	return redirect(url_for('student_login'))
 
 
 
@@ -112,11 +222,25 @@ if __name__ == "__main__":
 	# creating all the database files in local storage
 	with app.app_context():
 		db.create_all()
+
 		# checking if admin credentials are present if not present then create the new one 
 		cred = db.session.get(Admin,"admin")
 		if not cred:
 			admin = Admin(user_id="admin", password="admin")
 			db.session.add(admin)
+			db.session.commit()
+
+
+		# checking for a default 
+		examin = db.session.get(Examiner,7000)
+		if not examin: 
+			db.session.add(Examiner(id=7000,name='examiner', email='demo@exam.com',department='CS', username='examiner', password='demo'))
+			db.session.commit()
+
+		# checking for the default student 
+		stu = db.session.get(Student,1000)
+		if not stu:
+			db.session.add(Student(id=1000,course='MAD1',name="Harsh Vardhan",email="demo@gmail.com",number='0000112210',username='demo',password='demo'))
 			db.session.commit()
 
 	#running the application 

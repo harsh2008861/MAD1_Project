@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/static/css/admin_login.css">
+
+    <title>Student Login </title>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Student Login</h2>
+        <form action="{{ url_for('student_login') }}" method="POST">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username" placeholder="Username">
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="text" name="password" id="password" placeholder="Password">
+            </div>
+            <div>
+                <button type="submit" name="action" value="student_login">Submit</button>
+                <button type="reset">Reset </button>
+                <a href="{{ url_for('student_register')}}">Register Here</a>
+                <h6 style="width: 100%; color: rgb(225, 7, 7); text-align: center;">{{error}}</h6>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
