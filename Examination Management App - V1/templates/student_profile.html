@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile </title>
+    <style>
+        *{
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-self: center;
+        }
+        body div{
+            width: 60%;
+            height: 80%;
+
+        }
+        body div h2{
+            width: 100%;
+            text-align: center;
+            margin: 10px;
+        }
+        body div div{
+            width: 100%;
+            padding: 10px;
+            text-align: left;
+
+        }
+        body a button{
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Your Details</h2>
+        <div>
+            <h4>ID: {{detail.id}}</h4>
+            <h4>Name: {{detail.name}}</h4>
+            <h4>Email: {{detail.email}}</h4>
+            <h4>Number: {{detail.number}}</h4>
+            <h4>Course: {{detail.course}}</h4>
+            <h4>Username: {{detail.username}}</h4>
+            <h4>Password: {{detail.password}}</h4>
+            <h4>Current Status: {{detail.status}}</h4>
+        </div>        
+    </div>
+    <a href="{{ url_for('student_profile_edit', id=detail.id) }}"><button type="button">Edit Details</button></a>
+    <a href="{{ url_for('student_dashboard', username=detail.username ,id=detail.id)}}"><button type="button">Dashboard</button></a>
+</body>
+</html>

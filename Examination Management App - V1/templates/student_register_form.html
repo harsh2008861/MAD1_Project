@@ -23,8 +23,17 @@
             </div>
             <div>
                 <label for="number">Number:</label>
-                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Mobile Number ">
+                <input name='number' type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Mobile Number ">
 
+            </div>
+            <div>
+                <label for="course">Course:</label>
+                <select name="course" id="course">
+                    <option value="None">Select</option>
+                    {% for i in courses %}
+                    <option value="{{i.code}}">{{i.name}}</option>
+                    {% endfor %}
+                </select>
             </div>
             <div>
                 <label for="username">Username:</label>

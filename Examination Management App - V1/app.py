@@ -141,6 +141,34 @@ def examiner_dashboard(username):
 
 # Students Section 
 
+
+# student register if not have a username and password
+@app.route('/students/register', methods=['GET','POST'])
+def student_register():
+	# checking if form is submitted 
+	if request.method == 'POST':
+		name = request.form['name']
+		email = request.form['email']
+		number = request.form['number']
+		course = request.form['course']
+		username = request.form['username']
+		password = request.form.get('password')
+
+	# Adding the details to the table 
+		new_obj = Student(name=name, email=email, number=number, course=course ,username=username, password=password)
+		db.session.add(new_obj)
+		db.session.commit()
+	# returning to the login page after register
+		return redirect(url_for("student_login"))
+
+# rendering the form page if the request is get method
+	courses = Course.query.all()
+	return render_template('student_register_form.html',courses=courses)
+
+
+
+
+
 # Student login 
 @app.route("/students/login", methods=['GET','POST'])
 def student_login():
@@ -155,46 +183,12 @@ def student_login():
 		for i in students: 
 			if (i.username == user_name) and (i.password == pass_key):
 				session['student_id'] = i.id
-				return redirect(url_for('student_dashboard',username=i.name))
+				return redirect(url_for('student_dashboard',username=i.name, course=i.course, id=i.id))
 		return f'Invalid user',404
 
 	# # render this login page for http get method
 	return render_template('student_login.html')
 
-
-
-
-# student register if not have a username and password
-@app.route('/students/register', methods=['GET','POST'])
-def student_register():
-	# checking if form is submitted 
-	if request.method == 'POST':
-		name = request.form['name']
-		email = request.form['email']
-		number = request.form['number']
-		username = request.form['username']
-		password = request.form.get('password')
-
-	# Adding the details to the table 
-		new_obj = Student(name=name, email=email, number=number,username=username, password=password)
-		db.session.add(new_obj)
-		db.session.commit()
-	# returning to the login page after register
-		return redirect(url_for("student_login"))
-
-# rendering the form page if the request is get method
-	return render_template('student_register_form.html')
-
-
-# Dashboard for the student 
-@app.route('/students/dashboard/<username>',methods=['POST','GET'])
-def student_dashboard(username):
-	# checking if the user in session 
-	if 'student_id' not in session:
-		return redirect(url_for("student_login"))
-
-	return render_template('student_dashboard.html', name = username)
-	
 
 
 
@@ -207,6 +201,60 @@ def student_logout():
 
 
 
+
+# Dashboard for the student 
+@app.route('/students/dashboard/<username>/<id>',methods=['POST','GET'])
+def student_dashboard(username,id):
+	# checking if the user in session 
+	if 'student_id' not in session:
+		return redirect(url_for("student_login"))
+
+	
+	return render_template('student_dashboard.html', name=username,id=id)
+
+# exam dashboard for the student 
+@app.route('/students/dashboard/<username>/<id>/exams')
+def student_dashboard_exam(username,id):
+	if request.method == 'GET':
+		exam = Examination.query.all()
+		return render_template("student_dashboard_exam.html",exams=exam,name=username,id=id)
+		
+
+
+
+
+# Student profile for editing the name and password
+@app.route("/student_profile/<id>", methods=['GET','POST'])
+def student_profile(id):
+	if 'student_id' not in session:
+		return redirect(url_for('student_login'))
+
+		
+	det = db.session.get(Student,id)
+	return render_template('student_profile.html',detail=det)
+
+
+
+# editing students details
+@app.route("/student_profile/<id>/edit", methods=['GET','POST'])
+def student_profile_edit(id):
+
+	# if form is submitted with new data 
+	if request.method == 'POST':
+		# updating only the fields that are filled 
+		student = db.session.get(Student,id)
+		items = request.form.items()
+		for key,value in items:
+			if value.strip() != '':
+				setattr(student,key,value.strip())
+		db.session.commit()
+
+		# return to the profile page 
+		return redirect(url_for("student_profile",id=id))
+			
+
+	cou = Course.query.all()
+	return render_template('student_profile_edit.html',id=id,courses=cou)
 
 
 
@@ -222,6 +270,7 @@ if __name__ == "__main__":
 	# creating all the database files in local storage
 	with app.app_context():
 		db.create_all()
+		# db.drop_all()
 
 		# checking if admin credentials are present if not present then create the new one 
 		cred = db.session.get(Admin,"admin")
@@ -242,6 +291,19 @@ if __name__ == "__main__":
 		if not stu:
 			db.session.add(Student(id=1000,course='MAD1',name="Harsh Vardhan",email="demo@gmail.com",number='0000112210',username='demo',password='demo'))
 			db.session.commit()
+
+		# checking a default course
+		cou = db.session.get(Course,9000)
+		if not cou:
+			db.session.add(Course(id=9000,code='MAD1',name='Modern App Dev',description='This is for the back end programming'))
+			db.session.commit()
+
+		# # checking a default examination
+		exa = db.session.get(Examination,3000)
+		if not exa:
+			db.session.add(Examination(id=3000,course_id=9000,name='End-term',type='Assesment',duration='2hrs',max_mark='100',exam_date=datetime(2026,12,12)))
+			db.session.commit()
+
 
 	#running the application 
 	app.run(debug=True)

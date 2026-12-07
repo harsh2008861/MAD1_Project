@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit details </title>
+</head>
+<body>
+
+    <form action="{{ url_for('student_profile_edit', id=id) }}" method="post">
+        <h3>Enter the new details</h3>
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email">
+        </div>
+        <div>
+            <label for="number">Number:</label>
+            <input type="text" name="number" id="number">
+        </div>
+        <div>
+            <label for="course">Course:</label>
+            <select name="course" id="course">
+                {% for i in courses %}
+                <option value="{{i.code}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="text" name="password" id="password">
+        </div>
+
+        <div>
+            <input type="submit" value="Update">
+            <input type="reset" value="Reset form">
+            <a href="{{ url_for('student_profile',id=id) }}"><button type="button">Go back</button></a>
+        </div>
+        
+        </form>
+    
+    
+    
+    
+    
+</body>
+</html>
