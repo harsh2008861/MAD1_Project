@@ -43,7 +43,7 @@ class Student(db.Model):
     number = db.Column(db.String(10), nullable=False, unique=True)
     username = db.Column(db.String(30), nullable=False, unique=True)
     password = db.Column(db.String(30), nullable=False)
-    status = db.Column(db.String(8), default='ACTIVE', nullable=False)
+    status = db.Column(db.String(8), default='DEACTIVE', nullable=False)
 
 
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h1>Add new Examiner</h1>
+    <form action="{{ url_for('admin_examiners_add')}}" method="post">
+        
+        <div>
+            <label for="id">ID: </label>
+            <input type="number" name="id" id="id">
+        </div>
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email">
+        </div>
+        <div>
+            <label for="department">Department</label>
+            <input type="text" name="department" id="department">
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password">
+        </div>
+
+       <div>
+            <label for="status">Status:</label>
+            <select name="status" id="status">
+                <option value="ACTIVE">Active</option>
+                <option value="DEACTIVE">Deactive</option>
+            </select>
+       </div>
+        <div>
+            <input type="submit" value="Add">
+            <input type="submit" value="Reset">
+            <a href="{{ url_for('admin_examiners') }}"><button type="button">Go Back</button></a>
+        </div>
+    </form>
+</body>
+</html>

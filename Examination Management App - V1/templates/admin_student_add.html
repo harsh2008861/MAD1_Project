@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+
+<body>
+    <h1>Add new student</h1>
+    <form action="{{ url_for('admin_students_add')}}" method="post">
+
+        <div>
+            <label for="name">Name:</label>
+            <input required type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="course">Course Name:</label>
+            <select required name="course" id="course">
+                {% for i in course %}
+                <option value="{{i.name}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input required type="text" name="email" id="email">
+        </div>
+        <div>
+            <label for="number">Number:</label>
+            <input type="text" name="number" id="number">
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input required type="text" name="username" id="username">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input required type="password" name="password" id="password">
+        </div>
+        <div>
+            <label for="status">Status:</label>
+            <select name="status" id="status">
+                <option value="ACTIVE">Active</option>
+                <option value="DEACTIVE">Deactive</option>
+            </select>
+        </div>
+        <div>
+            <input type="submit" value="Add">
+            <input type="submit" value="Reset">
+            <a href="{{ url_for('admin_students') }}"><button type="button">Go Back</button></a>
+        </div>
+    </form>
+</body>
+
+</html>

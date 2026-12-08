@@ -19,10 +19,10 @@
         <p>Status: {{exam.status}}</p>
     </div>
 
-    <form action="{{ url_for('admin_courses_edit',id=id) }}" method="post">
+    <form action="{{ url_for('admin_exams_edit',id=id) }}" method="post">
         <div>
-            <label for="course_code">Course Code:</label>
-            <input  type="text" name="code_code" id="code_code">
+            <label for="id">Examid:</label>
+            <input type="number" name="id" id="id">
         </div>
         <div>
             <label for="name">Exam Name:</label>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+    <link rel="stylesheet" href="../static/css/admin_dash.css">
+</head>
+<body>
+
+    <h2>Edit for Examiner ID : {{id}}</h2>
+    <div>
+        <h4>Examiner details:</h4>
+        <p>ID: {{examiner.id}}</p>
+        <p>Name: {{examiner.name}}</p>
+        <p>Course: {{examiner.course}}</p>
+        <p>Email: {{examiner.email}}</p>
+        <p>Username: {{examiner.username}}</p>
+        <p>Password: {{examiner.password}}</p>
+        <p>:Status: {{examiner.status}}</p>
+    </div>
+
+<form action="{{ url_for('admin_examiners_edit',id=id)}}" method="post">
+        
+        <div>
+            <label for="id">ID: </label>
+            <input type="number" name="id" id="id">
+        </div>
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email">
+        </div>
+        <div>
+            <label for="department">Department</label>
+            <input type="text" name="department" id="department">
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password">
+        </div>
+
+       <div>
+            <label for="status">Status:</label>
+            <select name="status" id="status">
+                <option value="ACTIVE">Active</option>
+                <option value="DEACTIVE">Deactive</option>
+            </select>
+       </div>
+        <div>
+            <input type="submit" value="Update">
+            <input type="submit" value="Reset">
+            <a href="{{ url_for('admin_examiners') }}"><button type="button">Go Back</button></a>
+        </div>
+    </form>
+    
+
+    
+</body>
+</html>

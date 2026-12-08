@@ -120,18 +120,18 @@ def admin_courses_add():
 def admin_courses_edit(id):
 	# getting the details of row using the id 
 	if request.method == 'POST':
-		cou = db.session.get(Course,id)
+		course = db.session.get(Course,id)
 		item = request.form.items()
 		for key,value in item:
 			if value.strip() != "":
-				setattr(cou,key,value.strip())
+				setattr(course,key,value.strip())
 		# commiting the changes		
 		db.session.commit()
 		# redirect to the same page with refresh look 
-		return redirect(url_for('admin_courses_edit',id=id))
+		return redirect(url_for('admin_courses'))
 	# fof get method return this 
-	cou = db.session.get(Course,id)
-	return render_template('admin_course_edit.html',id=id,course=cou)
+	course = db.session.get(Course,id)
+	return render_template('admin_course_edit.html',id=id,course=course)
 
 
 		
@@ -185,7 +185,8 @@ def admin_exams_add():
 			return redirect(url_for('admin_exams_add'))
 
 	# for get method 
-	return render_template('admin_exams_add.html')
+	course = Course.query.all()
+	return render_template('admin_exams_add.html',course=course)
 
 
 
@@ -206,16 +207,12 @@ def admin_exams_edit(id):
 		items = request.form.items()
 		for key,value in items:
 			if value.strip() != "":
-				setattr(exams,key,value)
+				setattr(exams,key,value.strip())
 		db.session.commit()
-		return redirect(url_for('admin_exams_edit',id=id))
+		return redirect(url_for('admin_exams'))
+	
 	exam_row = db.session.get(Examination,id)
 	return render_template('admin_exams_edit.html',id=id,exam=exam_row)
-
-
-
-
-
 
 
 
@@ -225,23 +222,123 @@ def admin_exams_edit(id):
 @app.route("/admin/dashboard/students", methods=['GET','POST'])
 def admin_students():
 
-
 	student = Student.query.all()
 	total = len(student)
 	return render_template('admin_students.html',student_table=student,total=total)
+
+
+
+
+# student add in table 
+@app.route("/admin/dashboard/students/add",methods=['GET','POST'])
+def admin_students_add():
+	# getting the form data
+	if request.method == 'POST':
+
+		name = request.form['name']
+		course = request.form['course']
+		email = request.form['email']
+		number = request.form['number']
+		username = request.form['username']
+		password = request.form['password']
+		status = request.form['status']
+
+		# creating the object 
+		db.session.add(Student(name=name,course=course,email=email,number=number,username=username,password=password,status=status))
+		db.session.commit()
+		# redirect to the same page 
+		return redirect(url_for('admin_students_add'))
+
+	course = Course.query.all()
+	return render_template('admin_student_add.html',course=course)
+
+# editing the student
+@app.route("/admin/dashboard/students/edit/<id>", methods=['GET','POST'])
+def admin_students_edit(id):
+	if request.method == 'POST':
+		student = db.session.get(Student,id)
+		for key,value in request.form.items():
+			if value.strip() != "":
+				setattr(student,key,value.strip())
+		db.session.commit()
+		# return redirect(url_for('admin_students_edit',id=id))
+		return redirect(url_for('admin_students'))
+
+	student = Student.query.get(id)
+	course = Course.query.all()
+	return render_template('admin_student_edit.html',course=course,student=student,id=id)
+
+# deleting the student 
+@app.route("/admin/dashboard/students/del/<id>",methods=['GET','POST'])
+def admin_students_del(id):
+
+	obj = db.session.get(Student,id)
+	db.session.delete(obj)
+	db.session.commit()
+	# returning to the same page 
+	return redirect(url_for('admin_students'))
+
+
+
+
 
 
 # admin examiner management 
 @app.route("/admin/dashboard/examiners" , methods=['GET','POST'])
 def admin_examiners():
 
-
 	examiner = Examiner.query.all()
 	total = len(examiner)
 	return render_template('admin_examiners.html',examiner_table=examiner,total=total)
 	
+# adding the examiners
+@app.route("/admin/dashboard/examiners/add" , methods=['GET','POST'])
+def admin_examiners_add():
+
+	if request.method == "POST":
+		id = request.form['id']
+		name = request.form['name']
+		email = request.form['email']
+		department = request.form['department']
+		username = request.form['username']
+		password = request.form['password']
+		status = request.form['status']
+
+		uni = Examiner.query.filter_by(email=email).first()
+		uni2 = Examiner.query.filter_by(username=username).first()
+		# checking if things already exist
+		if uni or uni2:
+			return f'Already exist'
+		db.session.add(Examiner(id=id,name=name,email=email,department=department,username=username,password=password,status=status))
+		db.session.commit()
+		return redirect(url_for('admin_examiners_add'))
+	return render_template('admin_examiner_add.html')
 
 
+# deleting the examiner from the table on click 
+@app.route("/admin/dashboard/examiners/del/<id>",methods=['GET','POST'])
+def admin_examiners_del(id):
+	del_examiner = db.session.get(Examiner,id)
+	db.session.delete(del_examiner)
+	db.session.commit()
+	return redirect(url_for('admin_examiners'))
+	
+
+# editing the examiners detailss
+@app.route("/admin/dashboard/examiners/edit/<id>",methods=['GET','POST'])
+def admin_examiners_edit(id):
+	if request.method == 'POST':
+		examiner = Examiner.query.get(id)
+		for key,value in request.form.items():
+			if value.strip() != "":
+				setattr(examiner,key,value)
+		db.session.commit()
+		return redirect(url_for('admin_examiners'))
+
+	# rendre the form 
+	examiner = Examiner.query.get(id)
+	return render_template('admin_examiner_edit.html',examiner=examiner,id=id)
+	
 
 
 

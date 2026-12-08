@@ -1,36 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit</title>
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
 </head>
+
 <body>
 
-    <h2>Edit for Course ID : {{id}}</h2>
-    <div>
+    <h2>Update Details of Course ID : {{id}}</h2>
+    <hr>
+<div class="main">
+    <div class="left">
+        <div class="content-left">
         <h4>Current details:</h4>
+        <p>ID : {{course.id}}</p>
         <p>Code: {{course.code}}</p>
         <p>Name: {{course.name}}</p>
         <p>Description: {{course.description}}</p>
         <p>Status: {{course.status}}</p>
     </div>
+    </div>
 
     <form action="{{ url_for('admin_courses_edit',id=id) }}" method="post">
+        <h3>New Details:</h3>
         <div>
             <label for="code">Course Code:</label>
-            <input  type="text" name="code" id="code">
+            <input type="text" name="code" id="code">
         </div>
         <div>
             <label for="name">Course Name:</label>
             <input type="text" name="name" id="name">
-        </div>        
+        </div>
         <div>
-            <label for="description">Description     </label>
+            <label for="description">Description: </label>
             <input type="text" name="description" id="description">
         </div>
         <div>
-            <label for="status">Status</label>
+            <label for="status">Status:</label>
             <select name="status" id="status">
                 <option default value="ACTIVE">Active</option>
                 <option value="CLOSED">Closed</option>
@@ -38,15 +47,15 @@
             </select>
         </div>
         <div>
-            <input type="submit" value="Submit">
-            <input type="reset" value="Reset">
-            <a href="{{ url_for('admin_courses')}}"><button type="button">Go Back</button></a>
+            <input class="btn" type="submit" value="Submit">
+            <input class='btn' type="reset" value="Reset">
+            <a  href="{{ url_for('admin_courses')}}"><button type="button" class="btn">Go Back</button></a>
 
         </div>
-        
-    </form>
-    
 
-    
+    </form>
+</div>
+
 </body>
+
 </html>

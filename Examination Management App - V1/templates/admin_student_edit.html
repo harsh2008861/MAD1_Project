@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+
+<body>
+
+    <h2>Edit for student ID : {{id}}</h2>
+    <div>
+        <h4>Student details:</h4>
+        <p>ID: {{student.id}}</p>
+        <p>Name: {{student.name}}</p>
+        <p>Course: {{student.course}}</p>
+        <p>Email: {{student.email}}</p>
+        <p>Username: {{student.username}}</p>
+        <p>Password: {{student.password}}</p>
+        <p>:Status: {{student.status}}</p>
+    </div>
+
+    <form action="{{ url_for('admin_students_edit',id=id) }}" method="post">
+        <div>
+            <label for="id">ID:</label>
+            <input type="number" name="id" id="id">
+        </div>
+        <div>
+            <label for="name">Name: </label>
+            <input type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="course">Course</label>
+            <select name="course" id="course">
+                <option value="">select</option>
+                {% for i in course %}
+                <option value="{{i.name}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email">
+        </div>
+        <div>
+            <label for="number">Number:</label>
+            <input type="number" name="number" id="number">
+        </div>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password">
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option default value="ACTIVE">Active</option>
+                <option value="DEACTIVE">Deactive</option>
+            </select>
+        </div>
+        <div>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+            <a href="{{ url_for('admin_students')}}"><button type="button">Go Back</button></a>
+
+        </div>
+
+    </form>
+
+
+
+</body>
+
+</html>

@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form</title>
 </head>
+
 <body>
     <h1>Create new Examination</h1>
     <form action="{{ url_for('admin_exams_add')}}" method="post">
         <div>
             <label for="course_id">Course ID:</label>
-            <input required type="text" name="course_id" id="course_id">
+            <select name="course_id" id="course_id">
+                {% for i in course %}
+                <option value="{{i.code}}">{{i.code}}</option>
+                {% endfor %}
+            </select>
         </div>
         <div>
             <label for="name">Exam Name:</label>
@@ -24,7 +30,7 @@
             <label for="duration">Duration:</label>
             <input type="text" name="duration" id="duration">
         </div>
-               <div>
+        <div>
             <label for="max_mark">Max_mark:</label>
             <input type="text" name="max_mark" id="max_mark">
         </div>
@@ -47,4 +53,5 @@
         </div>
     </form>
 </body>
+
 </html>
