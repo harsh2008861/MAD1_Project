@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h1>Add new student</h1>
+    <form action="{{ url_for('admin_courses_add')}}" method="post">
+        <div>
+            <label for="code">Course Code:</label>
+            <input required type="text" name="code" id="code">
+        </div>
+        <div>
+            <label for="name">Course Name:</label>
+            <input required type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <input type="text" name="description" id="description">
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option value="ACTIVE" default>Active</option>
+                <option value="CLOSED">Closed</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+        </div>
+        <div>
+            <input type="submit" value="Add">
+            <input type="submit" value="Reset">
+            <a href="{{ url_for('admin_courses') }}"><button type="button">Go Back</button></a>
+        </div>
+    </form>
+</body>
+</html>

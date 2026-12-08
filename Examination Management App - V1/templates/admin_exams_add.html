@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h1>Create new Examination</h1>
+    <form action="{{ url_for('admin_exams_add')}}" method="post">
+        <div>
+            <label for="course_id">Course ID:</label>
+            <input required type="text" name="course_id" id="course_id">
+        </div>
+        <div>
+            <label for="name">Exam Name:</label>
+            <input required type="text" name="name" id="name">
+        </div>
+        <div>
+            <label for="type">Type:</label>
+            <input type="text" name="type" id="type">
+        </div>
+        <div>
+            <label for="duration">Duration:</label>
+            <input type="text" name="duration" id="duration">
+        </div>
+               <div>
+            <label for="max_mark">Max_mark:</label>
+            <input type="text" name="max_mark" id="max_mark">
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option default value="BOOKING OPEN" default>Booking Open</option>
+                <option value="CLOSED">Closed</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+        </div>
+        <div>
+            <label for="exam_date">Exam Date:</label>
+            <input type="date" name="exam_date" id="exam_date">
+        </div>
+        <div>
+            <input type="submit" value="Add">
+            <input type="submit" value="Reset">
+            <a href="{{ url_for('admin_exams') }}"><button type="button">Go Back</button></a>
+        </div>
+    </form>
+</body>
+</html>

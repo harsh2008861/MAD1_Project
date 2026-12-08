@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+<body>
+
+    <h2>Edit for Course ID : {{id}}</h2>
+    <div>
+        <h4>Current details:</h4>
+        <p>Code: {{course.code}}</p>
+        <p>Name: {{course.name}}</p>
+        <p>Description: {{course.description}}</p>
+        <p>Status: {{course.status}}</p>
+    </div>
+
+    <form action="{{ url_for('admin_courses_edit',id=id) }}" method="post">
+        <div>
+            <label for="code">Course Code:</label>
+            <input  type="text" name="code" id="code">
+        </div>
+        <div>
+            <label for="name">Course Name:</label>
+            <input type="text" name="name" id="name">
+        </div>        
+        <div>
+            <label for="description">Description     </label>
+            <input type="text" name="description" id="description">
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option default value="ACTIVE">Active</option>
+                <option value="CLOSED">Closed</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+        </div>
+        <div>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+            <a href="{{ url_for('admin_courses')}}"><button type="button">Go Back</button></a>
+
+        </div>
+        
+    </form>
+    
+
+    
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+<body>
+
+    <h2>Edit for Exam ID : {{id}}</h2>
+    <div>
+        <h4>Current details:</h4>
+        <p>Course Code: {{exam.course_id}}</p>
+        <p>Name: {{exam.name}}</p>
+        <p>Type: {{ exam.type }}</p>
+        <p>Duration: {{ exam.duration }}</p>
+        <p>Max_mark: {{ exam.max_mark }}</p>
+        <p>exam_date: {{exam.exam_date}}</p>
+        <p>Status: {{exam.status}}</p>
+    </div>
+
+    <form action="{{ url_for('admin_courses_edit',id=id) }}" method="post">
+        <div>
+            <label for="course_code">Course Code:</label>
+            <input  type="text" name="code_code" id="code_code">
+        </div>
+        <div>
+            <label for="name">Exam Name:</label>
+            <input type="text" name="name" id="name">
+        </div>        
+        <div>
+            <label for="type">Type:</label>
+            <input type="text" name="type" id="type">
+        </div>
+        <div>
+            <label for="status">Status:</label>
+            <select name="status" id="status">
+                <option default value="Booking Open">Booking Open</option>
+                <option value="Closed">Closed</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+        <div>
+            <label for="duration">Duration</label>
+            <input type="text" name="duration" id="duratioon">
+        </div>
+        <div>
+            <label for="max_mark">Max Mark:</label>
+            <input type="text" name="max_mark" id="max_mark">
+        </div>
+        <div>
+            <label for="exam_date">Exam Date:</label>
+            <input type="text" name="exam_date" id="exam_date">
+        </div>
+        <div>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+            <a href="{{ url_for('admin_exams')}}"><button type="button">Go Back</button></a>
+
+        </div>
+        
+    </form>
+    
+
+    
+</body>
+</html>

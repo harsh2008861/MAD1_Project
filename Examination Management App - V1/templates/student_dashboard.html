@@ -17,6 +17,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            background-color: wheat;
         }
         body nav a{
             margin: 0 1%;
@@ -36,7 +37,7 @@
 <body>
     <nav>
         <a href="{{ url_for('main') }}"> Home </a>
-        <a href="{{ url_for('student_dashboard_exam',id=id,username=name)}}"> Exams </a>
+        <a href="{{ url_for('student_dashboard_exam',id=id,username=username)}}"> Exams </a>
         <a href="#"> Slots </a>
         <input type="text" placeholder="Search Anything">
         <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
@@ -44,19 +45,18 @@
     </nav>
     
     
-    <h1>Hello {{ name }} </h1>
-    <h2>Student ID  : {{ id }}</h2>
-
-
-    <!-- <table> -->
-        <!-- <thead>Exams</thead>
+    <!-- <h1>Hello {{ name }} </h1>
+    <h2>Student ID  : {{ id }}</h2> -->
+   
+<div>
+   <h2>Upcoming Exams </h2>
+ <table border="1">
         <tr>
             <th>Exam ID</th>
+            <th>Course ID</th>
             <th>Name</th>
             <th>Duration</th>
             <th>Max Mark</th>
-            <th>Slot Booking Start</th>
-            <th>Slot Booking End</th>
             <th>Exam Date</th>
             <th>Status</th>
             <th>Action</th>
@@ -64,18 +64,17 @@
         {% for i in exams %}
         <tr>
             <td>{{i.id}}</td>
+            <td>{{i.course_id}}</td>
             <td>{{i.name}}</td>
-            <td>{{i.duraton}}</td>
+            <td>{{i.duration}}</td>
             <td>{{i.max_mark}}</td>
-            <td>{{i.slot_booking_start}}</td>
-            <td>{{i.slot_booking_end}}</td>
             <td>{{i.exam_date}}</td>
             <td>{{i.status}}</td>
-            <td><a href="#">Book</a> / <a href="#">Cancel</a></td>
+            <td><a href="{{ url_for('student_dashboard_rubrik',id=id,username=username,exam_id=i.id) }}">View</a></td>
         </tr>
         {% endfor %}
-    </table> -->
-
+    </table>
+</div>   
 
 
 

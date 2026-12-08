@@ -1,6 +1,7 @@
 # importing the flask sqlalchemy from the flask_sqlalchemy extension 
 from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime 
+from sqlalchemy.exc import IntegrityError
+from datetime import datetime,date 
 
 # creating the database object 
 db = SQLAlchemy()
@@ -53,7 +54,7 @@ class Course(db.Model):
     id = db.Column(db.Integer ,db.Identity(start=9000, increment=1), primary_key=True)
     code = db.Column(db.String(5), nullable=False, unique=True)
     name = db.Column(db.String(20), nullable=False, unique=True)
-    description = db.Column(db.String(50))
+    description = db.Column(db.String(50),default="null", nullable=True)
     status = db.Column(db.String(8), default='ACTIVE',nullable=False)
 
 # # Examination model 
@@ -65,13 +66,26 @@ class Examination(db.Model):
     type = db.Column(db.String(10), nullable=False)
     duration = db.Column(db.String(5), default='1hrs')
     max_mark = db.Column(db.Integer, default=100)
-    slot_creation_start = db.Column(db.DateTime,nullable=True)
-    slot_creation_end = db.Column(db.DateTime, nullable=True)
-    slot_booking_start = db.Column(db.DateTime, nullable=True)
-    slot_booking_end = db.Column(db.DateTime, nullable=True)
+    slot_creation_start = db.Column(db.Date,nullable=True)
+    slot_creation_end = db.Column(db.Date, nullable=True)
+    slot_booking_start = db.Column(db.Date, nullable=True)
+    slot_booking_end = db.Column(db.Date, nullable=True)
     status = db.Column(db.String(10), default='Booking Open')
-    exam_date = db.Column(db.DateTime, nullable=False)
+    exam_date = db.Column(db.Date, nullable=False)
     
+
+# Exam_Rubriks 
+class Exam_Rub(db.Model):
+    __tablename__ = 'examination_rubirks'
+    id = db.Column(db.Integer, db.Identity(start=8000, increment=1), primary_key=True)
+    exam_id = db.Column(db.Integer, db.ForeignKey('exams.id'), nullable=True)
+    cri_name = db.Column(db.String(20), nullable=True)
+    max_mark = db.Column(db.Integer, nullable=False)
+    weitage = db.Column(db.Integer, nullable=True)
+    description = db.Column(db.String(30), nullable=True)
+
+
+
 
 # Exam slot booking model
 class Exam_slot(db.Model):
@@ -92,4 +106,5 @@ class Booking(db.Model):
     id = db.Column(db.Integer, db.Identity(start=6000, increment=1),primary_key=True)
     student_id = db.Column(db.Integer,  db.ForeignKey("students.id"), nullable=False)
     slot_id = db.Column(db.Integer,  db.ForeignKey("exam_slot.id"), nullable=False)
-    slot_id = 
+    booking_date = db.Column(db.DateTime, default='datetime.datetime.utcnow()')
+    status = db.Column(db.String(10), default='Booked')

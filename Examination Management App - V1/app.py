@@ -55,8 +55,14 @@ def admin_dashboard():
 	if "admin_id" not in session:
 		return redirect(url_for("admin_login"))
 
-	current_user = session["admin_id"]
-	return render_template("admin_dashboard.html",ind=current_user)
+
+	# fetching the course table, examination table,  students table, examiner table 
+	stu = Student.query.all()
+	cou = Course.query.all()
+	examiner = Examiner.query.all()
+	exams = Examination.query.all()
+	totals = [len(cou),len(stu),len(examiner),len(exams)]
+	return render_template("admin_dashboard.html",student_table=stu,course_table=cou,exam_table=exams,examiner_table=examiner,total=totals)
 
 
 
@@ -65,6 +71,212 @@ def admin_dashboard():
 def admin_logout():
 	session.pop("admin_id")
 	return redirect(url_for("admin_login"))
+
+
+
+# admin course Implementation 
+@app.route("/admin/dashboard/courses" , methods=['GET','POST'])
+def admin_courses():
+
+	course = Course.query.all()
+	total = len(course)
+	return render_template('admin_course.html',course_table=course,total=total)
+
+
+# course addition by admin 
+@app.route("/admin/dashboard/courses/add", methods=['GET','POST'])
+def admin_courses_add():
+	# checking if the form is submitted
+	if request.method == "POST":
+		code = request.form['code']
+		name = request.form['name']
+		desc = request.form['description']
+		status = request.form['status']
+
+		code = code.upper()
+		name = name.title()
+		# checking if course is already available in the database 
+		one = Course.query.filter_by(code=code).first()
+		two = Course.query.filter_by(name=name).first()
+
+		if one or two:
+			# return redirect(url_for('admin_courses_add',msg='failure'))
+			return f'Already Exist'
+
+		else:
+		# adding the course 
+			new_obj = Course(code=code.upper(),name=name.title(),description=desc.lower(),status=status)
+			db.session.add(new_obj)
+			db.session.commit()
+			# redirecting and returning a success message 
+			return redirect(url_for('admin_courses_add'))
+
+	# rendering the add course page 
+	return render_template('admin_course_add.html')
+
+
+# admin course edit and delete
+@app.route("/admin/dashboard/courses/edit/<id>",methods=['GET','POST'])
+def admin_courses_edit(id):
+	# getting the details of row using the id 
+	if request.method == 'POST':
+		cou = db.session.get(Course,id)
+		item = request.form.items()
+		for key,value in item:
+			if value.strip() != "":
+				setattr(cou,key,value.strip())
+		# commiting the changes		
+		db.session.commit()
+		# redirect to the same page with refresh look 
+		return redirect(url_for('admin_courses_edit',id=id))
+	# fof get method return this 
+	cou = db.session.get(Course,id)
+	return render_template('admin_course_edit.html',id=id,course=cou)
+
+
+		
+		
+		
+		
+	
+# deleting the course on click 
+@app.route("/admin/dashboard/courses/del/<id>",methods=['GET','POST'])
+def admin_courses_delete(id):
+	# find and delete the course 
+	course = db.session.get(Course,id)
+	db.session.delete(course)
+	db.session.commit()
+	# return to the same page with refreshed data
+	return redirect(url_for('admin_courses'))
+
+
+
+# admin exams inplementation 
+@app.route("/admin/dashboard/exams",methods=['GET','POST'])
+def admin_exams():
+
+	exams = Examination.query.all()
+	total = len(exams)
+	return render_template('admin_exams.html',exam_table=exams,total=total)
+
+
+# adding new examination 
+@app.route("/admin/dashboard/exams/add", methods=['GET','POST'])
+def admin_exams_add():
+	if request.method == 'POST':
+		course_id = request.form['course_id']
+		name = request.form['name']
+		type = request.form['type']
+		duration = request.form['duration']
+		max_mark = request.form['max_mark']
+		status = request.form['status']
+		exam_date = request.form['exam_date']
+
+		# checking the uniqueness
+		name = name.upper()
+		duration = str(duration) + 'hrs'
+		exam_date = date.fromisoformat(exam_date)
+		fil = Examination.query.filter_by(name=name).first()
+		if fil:
+			return f'Name `{name}` already exist'
+		else:
+			db.session.add(Examination(course_id=course_id.upper(),name=name,type=type.upper(),duration=duration,max_mark=max_mark,status=status.title(),exam_date=exam_date))
+			db.session.commit()
+			return redirect(url_for('admin_exams_add'))
+
+	# for get method 
+	return render_template('admin_exams_add.html')
+
+
+
+# deleting the exams on select
+@app.route("/admin/dashboard/exams/del/<id>", methods=['GET','POST'])
+def admin_exams_delete(id):
+	obj = db.session.get(Examination,id)
+	db.session.delete(obj)
+	db.session.commit()
+	return redirect(url_for('admin_exams'))
+
+# editing the exams details
+@app.route("/admin/dashboard/exams/edit/<id>",methods=['GET','POST'])
+def admin_exams_edit(id):
+
+	if request.method == 'POST':
+		exams = db.session.get(Examination,id)
+		items = request.form.items()
+		for key,value in items:
+			if value.strip() != "":
+				setattr(exams,key,value)
+		db.session.commit()
+		return redirect(url_for('admin_exams_edit',id=id))
+	exam_row = db.session.get(Examination,id)
+	return render_template('admin_exams_edit.html',id=id,exam=exam_row)
+
+
+
+
+
+
+
+
+
+
+# admin student Implementation
+@app.route("/admin/dashboard/students", methods=['GET','POST'])
+def admin_students():
+
+
+	student = Student.query.all()
+	total = len(student)
+	return render_template('admin_students.html',student_table=student,total=total)
+
+
+# admin examiner management 
+@app.route("/admin/dashboard/examiners" , methods=['GET','POST'])
+def admin_examiners():
+
+
+	examiner = Examiner.query.all()
+	total = len(examiner)
+	return render_template('admin_examiners.html',examiner_table=examiner,total=total)
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -183,7 +395,7 @@ def student_login():
 		for i in students: 
 			if (i.username == user_name) and (i.password == pass_key):
 				session['student_id'] = i.id
-				return redirect(url_for('student_dashboard',username=i.name, course=i.course, id=i.id))
+				return redirect(url_for('student_dashboard',username=i.username, course=i.course, id=i.id))
 		return f'Invalid user',404
 
 	# # render this login page for http get method
@@ -193,7 +405,6 @@ def student_login():
 
 
 # Logout for the student
-
 @app.route("/student_logout")
 def student_logout():
 	session.pop('student_id')
@@ -209,8 +420,9 @@ def student_dashboard(username,id):
 	if 'student_id' not in session:
 		return redirect(url_for("student_login"))
 
-	
-	return render_template('student_dashboard.html', name=username,id=id)
+	exam = Examination.query.all()
+	return render_template('student_dashboard.html',exams=exam, username=username, id=id)
+
 
 # exam dashboard for the student 
 @app.route('/students/dashboard/<username>/<id>/exams')
@@ -219,6 +431,22 @@ def student_dashboard_exam(username,id):
 		exam = Examination.query.all()
 		return render_template("student_dashboard_exam.html",exams=exam,name=username,id=id)
 		
+
+
+# upcoming exam view tab open the rubriks
+@app.route('/students/dashboard/<username>/<id>/<exam_id>')
+def student_dashboard_rubrik(id,username,exam_id):
+
+	# getting all the informations from the rubrik
+	det = Exam_Rub.query.filter(Exam_Rub.exam_id == exam_id).first()
+	return render_template('student_exam_more.html',details=det,id=id,username=username)
+
+
+
+
+
+
+
 
 
 
