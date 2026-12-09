@@ -37,7 +37,18 @@
     <nav>
         <a href="{{ url_for('main') }}"> Home </a>
         <a href="{{ url_for('student_dashboard',id=id,username=name)}}"> Dashboard </a>
-        <a href="#"> Slots </a>
+        <a href="{{ url_for('student_bookings', username=name, id=id) }}"> Bookings </a>
+    <form method="GET" style="display:inline;">
+        <input type="text" name="search" placeholder="Search Name or ID">
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Booking Open">Booking Open</option>
+            <option value="Slot Creation">Slot Creation</option>
+            <option value="Closed">Closed</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
         <input type="text" placeholder="Search Anything">
         <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
         <a href="{{ url_for('student_logout') }}">Logout</a>
@@ -62,13 +73,13 @@
         <tr>
             <td>{{i.id}}</td>
             <td>{{i.name}}</td>
-            <td>{{i.duraton}}</td>
+            <td>{{i.duration}}</td>
             <td>{{i.max_mark}}</td>
             <td>{{i.slot_booking_start}}</td>
             <td>{{i.slot_booking_end}}</td>
             <td>{{i.exam_date}}</td>
             <td>{{i.status}}</td>
-            <td><a href="#">Book</a> / <a href="#">Cancel</a></td>
+            <td><a href="{{ url_for('student_exam_slots', username=name, id=id, exam_id=i.id) }}">View Slots</a></td>
         </tr>
         {% endfor %}
     </table>

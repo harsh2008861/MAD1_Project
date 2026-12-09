@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dash</title>
+    <link rel="stylesheet" href="/static/css/admin_dash.css">
+</head>
+
+<body>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Home</a>
+        <a href="{{ url_for('admin_courses') }}">Course</a>
+        <a href="{{ url_for('admin_exams') }}">Examination</a>
+        <a href="{{ url_for('admin_examiners')}}">Examiners</a>
+        <a href="{{ url_for('admin_students') }}">Students</a>
+        <form method="GET" style="display:inline;">
+            <input type="search" name="search" id="search" placeholder="Search by Name or ID">
+        </form>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+    <div class="heading">
+        <h2> Booked Slot List</h2>
+    </div>
+
+
+    <section class="courses">
+        <div>
+            <h2>Bookings Available</h2>
+            <h3>Total: {{ total }}</h3>
+        </div>
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th> Student ID</th>
+                <th>Slot ID</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for rows in data %}
+            <tr>
+                <td>{{ rows.id }}</td>
+                <td>{{ rows.student_id }}</td>
+                <td>{{ rows.slot_id }}</td>
+                <td>{{ rows.booking_date }}</td>
+                <td>{{ rows.status }}</td>
+                <td>
+                    <a href="{{ url_for('admin_bookings_reschedule',id=rows.id) }}">Reschedule</a> /
+                    <a style="color: red;" href="{{ url_for('admin_bookings_delete',id=rows.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div>
+            <a href="{{ url_for('admin_bookings_add') }}"><button type="button">+ New Course</button></a>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

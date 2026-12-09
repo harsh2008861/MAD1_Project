@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,55 +9,59 @@
 </head>
 
 <body>
-<nav>
-    <a href="{{ url_for('admin_dashboard') }}">Home</a>
-    <a href="{{ url_for('admin_courses') }}">Course</a>
-    <a href="{{ url_for('admin_exams') }}">Examination</a>
-    <a href="{{ url_for('admin_examiners')}}">Examiners</a>
-    <a href="{{ url_for('admin_students') }}">Students</a>
-    <input type="search" name="search" id="search" placeholder="Search Annything">
-    <a href="{{ url_for('admin_logout') }}">Logout</a>
-</nav>
-<div class="heading">
-    <h2> Exams List</h2>
-</div>
-
-
-
-
-<section class="courses">
-    <div>
-        <h2>Examination</h2>
-        <h3>Total: {{ total }}</h3>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Home</a>
+        <a href="{{ url_for('admin_courses') }}">Course</a>
+        <a href="{{ url_for('admin_exams') }}">Examination</a>
+        <a href="{{ url_for('admin_examiners')}}">Examiners</a>
+        <a href="{{ url_for('admin_students') }}">Students</a>
+        <a href="{{ url_for('admin_exam_rub') }}">Rubriks</a>
+        <form method="GET" style="display:inline;">
+            <input type="search" name="search" id="search" placeholder="Search by Name or ID">
+        </form>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+    <div class="heading">
+        <h2> Exams List</h2>
     </div>
-    <table>
-        <tr>
-            <th>Exam ID</th>
-            <th>Cours Id</th>
-            <th>Name</th>
-            <th>Type</th>
-            <th>Duration</th>
-            <th>Exam Date</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-        {% for rows in exam_table %}
-        <tr>
-            <td>{{ rows.id }}</td>
-            <td>{{ rows.course_id }}</td>
-            <td>{{ rows.name }}</td>
-            <td>{{ rows.type }}</td>
-            <td>{{ rows.duration }}</td>
-            <td>{{ rows.exam_date }}</td>
-            <td>{{ rows.status }}</td>
-            <td> <a href="{{ url_for('admin_exams_edit',id=rows.id) }}">Edit</a> / <a href="{{ url_for('admin_exams_delete',id=rows.id)}}">Delete</a></td>
-        </tr>
-        {% endfor %}
-    </table>
+
+
+
+
+    <section class="courses">
         <div>
-        <a href="{{ url_for('admin_exams_add') }}"><button type="button">+ New Exam</button></a>
-    </div>
-</section>
+            <h2>Examination</h2>
+            <h3>Total: {{ total }}</h3>
+        </div>
+        <table>
+            <tr>
+                <th>Exam ID</th>
+                <th>Cours Id</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Duration</th>
+                <th>Exam Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for rows in exam_table %}
+            <tr>
+                <td>{{ rows.id }}</td>
+                <td>{{ rows.course_id }}</td>
+                <td>{{ rows.name }}</td>
+                <td>{{ rows.type }}</td>
+                <td>{{ rows.duration }}</td>
+                <td>{{ rows.exam_date }}</td>
+                <td>{{ rows.status }}</td>
+                <td> <a href="{{ url_for('admin_exams_edit',id=rows.id) }}">Edit</a> / <a
+                        href="{{ url_for('admin_exams_delete',id=rows.id)}}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div>
+            <a href="{{ url_for('admin_exams_add') }}"><button type="button">+ New Exam</button></a>
+        </div>
+    </section>
 
 
 
@@ -65,4 +70,5 @@
 
 
 </body>
+
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booked Students</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('examiner_slots', exam_id=exam.id) }}">Back to Slots</a>
+        <a href="{{ url_for('examiner_logout') }}">Logout</a>
+    </nav>
+    <section class="courses">
+        <div class="heading">
+            <h2>Booked Students — {{ exam.name }} (Slot {{ slot.id }})</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Marks</th>
+                <th>Remarks</th>
+                <th>Action</th>
+            </tr>
+            {% for b, stu in booked_list %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ stu.id }}</td>
+                <td>{{ stu.name }}</td>
+                <td>{{ stu.email }}</td>
+                <td>{{ b.booking_date }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.marks if b.marks is not none else '-' }}</td>
+                <td>{{ b.remarks or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('examiner_evaluate', booking_id=b.id) }}">Evaluate</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</body>
+</html>

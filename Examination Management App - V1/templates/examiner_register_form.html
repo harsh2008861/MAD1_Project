@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="/static/css/admin_login.css">
-
+    <style>
+        select option{
+            text-align: center;
+        }
+    </style>
     <title>Examiner Login </title>
 </head>
 
@@ -23,11 +27,13 @@
             </div>
            <div>
                 <label for="department">Department:</label>
-                <select name="department" id="department">
-                    <option value="None">Select</option>
-                    {% for i in department %}
-                    <option value="{{i}}">{{i}}</option>
-                    {% endfor %}
+                <select  name="department" id="department">
+                    <option default value="">Select</option>
+                    <option value="CS">CS</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="History">History</option>
+                    <option value="Economics">Economcs</option>
+                    <option value="Mathematics">Mathematics</option>
                 </select>
            </div>
             <div>
@@ -36,11 +42,12 @@
             </div>
             <div>
                 <label for="password">Password:</label>
-                <input type="text" name="password" id="password" placeholder="Password">
+                <input type="password" name="password" id="password" placeholder="Password">
             </div>
             <div>
                 <button type="submit" name="action" value="register_examiner">Register</button>
                 <button type="reset">Reset </button>
+                <a href="{{ url_for('examiner_login') }}"><button type="button">Go Back</button></a>
             </div>
         </form>
     </div>

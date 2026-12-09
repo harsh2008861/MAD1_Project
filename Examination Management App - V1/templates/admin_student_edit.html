@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit</title>
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
 </head>
 
 <body>
-
     <h2>Edit for student ID : {{id}}</h2>
-    <div>
+<hr>
+<div class="main">
+    <div class="left">
+    <div class="content-left">
         <h4>Student details:</h4>
         <p>ID: {{student.id}}</p>
         <p>Name: {{student.name}}</p>
@@ -20,8 +23,10 @@
         <p>Password: {{student.password}}</p>
         <p>:Status: {{student.status}}</p>
     </div>
+    </div>
 
     <form action="{{ url_for('admin_students_edit',id=id) }}" method="post">
+        <h3>New Details:</h3>
         <div>
             <label for="id">ID:</label>
             <input type="number" name="id" id="id">
@@ -63,14 +68,12 @@
             </select>
         </div>
         <div>
-            <input type="submit" value="Submit">
-            <input type="reset" value="Reset">
-            <a href="{{ url_for('admin_students')}}"><button type="button">Go Back</button></a>
-
+            <input class="btn" type="submit" value="Submit">
+            <input class="btn" type="reset" value="Reset">
+            <a href="{{ url_for('admin_students')}}"><button class="btn" type="button">Go Back</button></a>
         </div>
-
     </form>
-
+</div>
 
 
 </body>

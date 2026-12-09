@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit</title>
-    <link rel="stylesheet" href="../static/css/admin_dash.css">
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
 </head>
 <body>
-
     <h2>Edit for Examiner ID : {{id}}</h2>
-    <div>
-        <h4>Examiner details:</h4>
+    <hr>
+<div class="main">
+    <div class="left">
+    <div class="content-left">
+        <h4>Examiner Current details:</h4>
         <p>ID: {{examiner.id}}</p>
         <p>Name: {{examiner.name}}</p>
         <p>Course: {{examiner.course}}</p>
@@ -19,9 +21,10 @@
         <p>Password: {{examiner.password}}</p>
         <p>:Status: {{examiner.status}}</p>
     </div>
+</div>
 
 <form action="{{ url_for('admin_examiners_edit',id=id)}}" method="post">
-        
+        <h3>New Details: </h3>
         <div>
             <label for="id">ID: </label>
             <input type="number" name="id" id="id">
@@ -55,12 +58,12 @@
             </select>
        </div>
         <div>
-            <input type="submit" value="Update">
-            <input type="submit" value="Reset">
-            <a href="{{ url_for('admin_examiners') }}"><button type="button">Go Back</button></a>
+            <input class="btn" type="submit" value="Update">
+            <input class="btn" type="submit" value="Reset">
+            <a href="{{ url_for('admin_examiners') }}"><button class="btn" type="button">Go Back</button></a>
         </div>
     </form>
-    
+    </div>
 
     
 </body>

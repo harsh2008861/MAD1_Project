@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examiner Slots</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('examiner_dashboard', id=examiner.id, username=examiner.name) }}">Dashboard</a>
+        <a href="{{ url_for('examiner_logout') }}">Logout</a>
+    </nav>
+    <section class="courses">
+        <div class="heading">
+            <h2>Slots for {{ exam.name }}</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Slot ID</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Capacity</th>
+                <th>Available</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for s in slots %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.exam_date }}</td>
+                <td>{{ s.start_time }}</td>
+                <td>{{ s.end_time }}</td>
+                <td>{{ s.max_capacity }}</td>
+                <td>{{ s.available_seat }}</td>
+                <td>{{ s.status }}</td>
+                <td>
+                    <a href="{{ url_for('examiner_slot_bookings', slot_id=s.id) }}">View Students</a> /
+                    <a href="{{ url_for('examiner_slot_edit', slot_id=s.id) }}">Edit</a> /
+                    <a href="{{ url_for('examiner_slot_del', slot_id=s.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div>
+            <a href="{{ url_for('examiner_slot_add', exam_id=exam.id) }}"><button type="button">+ Create Slot</button></a>
+        </div>
+    </section>
+</body>
+</html>

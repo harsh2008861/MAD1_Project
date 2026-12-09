@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Slots</title>
+    <link rel="stylesheet" href="/static/css/admin_dash.css">
+</head>
+
+<body>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Home</a>
+        <a href="{{ url_for('admin_courses') }}">Course</a>
+        <a href="{{ url_for('admin_exams') }}">Examination</a>
+        <a href="{{ url_for('admin_examiners')}}">Examiners</a>
+        <a href="{{ url_for('admin_students') }}">Students</a>
+        <a href="{{ url_for('admin_exam_rub') }}">Rubriks</a>
+        <!-- <input type="search" name="search" id="search" placeholder="Search Annything"> -->
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+    <div class="heading">
+        <h2> Slots Available</h2>
+    </div>
+
+
+    <section class="courses">
+        <div>
+            <h2>Slots</h2>
+            <h3>Total: {{ total }}</h3>
+        </div>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Exam ID</th>
+                <th>Examiner ID</th>
+                <th>Exam Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Slot Available</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for rows in data %}
+            <tr>
+                <td>{{ rows.id }}</td>
+                <td>{{ rows.exam_id}}</td>
+                <td>{{ rows.examiner_id }}</td>
+                <td>{{ rows.exam_date }}</td>
+                <td>{{ rows.start_time }}</td>
+                <td>{{ rows.end_time }}</td>
+                <td>{{ rows.available_seat }}</td>
+                <td>{{ rows.status }}</td>
+                <td>
+                    <a href="{{ url_for('admin_slots_edit',id=rows.id) }}">Edit</a> /
+                    <a style="color: red;" href="{{ url_for('admin_slots_delete',id=rows.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div>
+            <a href="{{ url_for('admin_slots_add') }}"><button type="button">+ New Exam Slot</button></a>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

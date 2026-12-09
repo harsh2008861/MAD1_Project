@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/admin_new.css">
+    <title>Form</title>
+</head>
+
+<body>
+    <div class="main">
+    <h1>Add New Booking:</h1><hr>
+    <form action="{{ url_for('admin_bookings_add')}}" method="post">
+
+        <div>
+            <label for="student_id">Student Id:</label>
+            <select name="student_id" id="student_id">
+                {% for i in students %}
+                <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="slot_id">Available Exam Dates:</label>
+            <select name="slot_id" id="slot_id">
+                {% for j in slots %}
+                <option value="{{ j.id }}">{{j.exam_date}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="booking_date">Booking Date:</label>
+            <input required  type="date" name="booking_date" id="booking_date">
+        </div>
+
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option default value="Booked">Booked</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+        <div>
+            <input class="btn" type="submit" value="Add">
+            <input class="btn" type="submit" value="Reset">
+            <a href="{{ url_for('admin_bookings') }}"><button class="btn" type="button">Go Back</button></a>
+        </div>
+    </form>
+    </div>
+</body>
+</html>

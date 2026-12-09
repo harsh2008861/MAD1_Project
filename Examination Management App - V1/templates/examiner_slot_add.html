@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Slot</title>
+    <link rel="stylesheet" href="/static/css/admin_new.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Create Slot for {{ exam.name }}</h1><hr>
+        <form action="{{ url_for('examiner_slot_add', exam_id=exam.id) }}" method="post">
+            <div>
+                <label for="exam_date">Exam Date:</label>
+                <input required type="date" name="exam_date" id="exam_date" value="{{ exam.exam_date }}">
+            </div>
+            <div>
+                <label for="start_time">Start Time:</label>
+                <input required type="time" name="start_time" id="start_time">
+            </div>
+            <div>
+                <label for="end_time">End Time:</label>
+                <input required type="time" name="end_time" id="end_time">
+            </div>
+            <div>
+                <label for="max_capacity">Max Capacity:</label>
+                <input required type="number" name="max_capacity" id="max_capacity">
+            </div>
+            <div>
+                <input class="btn" type="submit" value="Add">
+                <input class="btn" type="reset" value="Reset">
+                <a href="{{ url_for('examiner_slots', exam_id=exam.id) }}"><button class="btn" type="button">Go Back</button></a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

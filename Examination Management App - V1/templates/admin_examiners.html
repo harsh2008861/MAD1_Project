@@ -15,7 +15,10 @@
         <a href="{{ url_for('admin_exams') }}">Examination</a>
         <a href="{{ url_for('admin_examiners')}}">Examiners</a>
         <a href="{{ url_for('admin_students') }}">Students</a>
-        <input type="search" name="search" id="search" placeholder="Search Annything">
+        <a href="{{ url_for('admin_exam_rub') }}">Rubriks</a>
+        <form method="GET" style="display:inline;">
+            <input type="search" name="search" id="search" placeholder="Search by Name or ID">
+        </form>
         <a href="{{ url_for('admin_logout') }}">Logout</a>
     </nav>
     <div class="heading">

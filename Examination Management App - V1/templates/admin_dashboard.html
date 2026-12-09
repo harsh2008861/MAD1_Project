@@ -1,61 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dash</title>
     <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+    <style>
+        body a{
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
-<nav>
-    <a href="{{ url_for('admin_dashboard') }}">Home</a>
-    <a href="{{ url_for('admin_courses') }}">Course</a>
-    <a href="{{ url_for('admin_exams')}}">Examination</a>
-    <a href="{{ url_for('admin_examiners')}}">Examiners</a>
-    <a href="{{ url_for('admin_students') }}">Students</a>
-    <input type="search" name="search" id="search" placeholder="Search Annything">
-    <a href="{{ url_for('admin_logout') }}">Logout</a>
-</nav>
-<div class="heading">
-    <h2>Admin Dashboard</h2>
-</div>
-
-
-<section class="courses">
-    <div>
-        <h2>Summary</h2>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Home</a>
+        <a href="{{ url_for('admin_courses') }}">Course</a>
+        <a href="{{ url_for('admin_exams')}}">Examination</a>
+        <!-- <a href="{{ url_for('admin_exam_rub') }}">Rubriks</a> -->
+        <a href="{{ url_for('admin_examiners')}}">Examiners</a>
+        <a href="{{ url_for('admin_students') }}">Students</a>
+        <!-- <input type="search" name="search" id="search" placeholder="Search Annything"> -->
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+    <div class="heading">
+        <h2>Admin Dashboard</h2>
     </div>
-    <table>
-        <tr>
-            <th><h3>Fields</h3></th>
-            <th><h3>Total</h3></th>
-            <th><h3>Go to</h3></th>
-        </tr>
-        <tr>
-            <th>Students </th>
-            <td>{{total[1]}}</td>
-            <td><a href="{{ url_for('admin_students') }}">Students</a></td>
-        </tr>
-        <hr>
-         <tr>
-            <th>Examiners </th>
-            <td>{{total[2]}}</td>
-            <td><a href="{{ url_for('admin_examiners')}}">Examiners</a></td>
-        </tr>
-         <tr>
-            <th>Examinations </th>
-            <td>{{total[3]}}</td>
-            <td><a href="{{ url_for('admin_exams')}}">Examination</a></td>
-        </tr>
-         <tr>
-            <th>Courses</th>
-            <td>{{total[0]}}</td>
-            <td><a href="{{ url_for('admin_courses') }}">Course</a></td>
-        </tr>
-    </table>
 
-</section>
+
+    <section class="courses">
+        <div>
+            <h2>Summary</h2>
+        </div>
+        <table>
+            <tr>
+                <th>
+                    <h3>Fields</h3>
+                </th>
+                <th>
+                    <h3>Total</h3>
+                </th>
+                <th>
+                    <h3>Go to</h3>
+                </th>
+            </tr>
+            <tr>
+                <th>Courses</th>
+                <td>{{total[0]}}</td>
+                <td><a href="{{ url_for('admin_courses') }}">Course</a></td>
+            </tr>
+            <tr>
+                <th>Examinations </th>
+                <td>{{total[3]}}</td>
+                <td><a href="{{ url_for('admin_exams')}}">Examination</a></td>
+            </tr>
+            <tr>
+                <th>Rubriks</th>
+                <td>{{total[4]}}</td>
+                <td><a href="{{url_for('admin_exam_rub')}}">Exam Criteria</a></td>
+            </tr>
+            <tr>
+                <th>Students </th>
+                <td>{{total[1]}}</td>
+                <td><a href="{{ url_for('admin_students') }}">Students</a></td>
+            </tr>
+            <hr>
+            <tr>
+                <th>Examiners </th>
+                <td>{{total[2]}}</td>
+                <td><a href="{{ url_for('admin_examiners')}}">Examiners</a></td>
+            </tr>
+            <tr>
+                <th>Exam Slot</th>
+                <td>{{total[5]}}</td>
+                <td><a href="{{ url_for('admin_slots')}}">Exam Slot</a></td>
+            </tr>
+             <tr>
+                <th>Bookings</th>
+                <td>{{total[6]}}</td>
+                <td><a href="{{ url_for('admin_bookings')}}">Bookings</a></td>
+            </tr>
+            </table>
+
+    </section>
+    <section class="courses">
+        <div>
+            <h2>Required Actions</h2>
+        </div>
+        <div>
+            {% if pending==True %}
+            <h5>No Pending Task</h5>
+            {% endif %}
+        </div>
+        {% if (examiners_status | length > 0) %}
+        <section class="courses">
+            <table>
+                <h4 style="text-align: center;">Examiner</h4>
+                <tr>
+                    <th>Examiner ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Current Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for i in examiners_status %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[2] }}</td>
+                    {% if i[3] == 'DEACTIVE' %}
+                    <td>
+                        <h4 style="color:red">{{ i[3] }}</h4>
+                    </td>
+                    {% else %}
+                    <td>
+                        <h4 style="color:green">{{ i[3] }}</h4>
+                    </td>
+                    {% endif %}
+                    <td><a href="{{ url_for('admin_dashboard_act',id=i[0]) }}">Activate </a> / <a
+                            href="{{ url_for('admin_dashboard_del',id=i[0])}}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+        {% endif %}
+
+        {% if (students_status | length > 0) %}
+        <section class="courses">
+            <!-- for the student -->
+            <table>
+                <h4 style="text-align: center;">Student</h4>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Current Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for i in students_status %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[2] }}</td>
+                    {% if i[3] == 'DEACTIVE' %}
+                    <td>
+                        <h4 style="color:red">{{ i[3] }}</h4>
+                    </td>
+                    {% else %}
+                    <td>
+                        <h4 style="color:green">{{ i[3] }}</h4>
+                    </td>
+                    {% endif %}
+                    <td>
+                        <a href="{{ url_for('admin_dashboard_act_stu',id=i[0]) }}">Activate </a> / 
+                        <a href="{{ url_for('admin_dashboard_del_stu',id=i[0])}}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+        {% endif %}
+    </section>
+
+    <!-- the bookings  -->
+    {% if (bookings | length > 0) %}
+     <section class="courses" style="margin-bottom: 50px;">
+            <!-- for the student -->
+            <table>
+                <h4 style="text-align: center;">Bookings Summary</h4>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Student ID</th>
+                    <th>Slot ID</th>
+                    <th>Booking Date</th>
+                    <th>Current Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for i in bookings %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[2] }}</td>
+                    <td>{{ i[3] }}</td>
+                    {% if i[4] == 'Pending' %}
+                    <td>
+                        <h4 style="color:red">{{ i[4] }}</h4>
+                    </td>
+                    {% else %}
+                    <td>
+                        <h4 style="color:green">{{ i[4] }}</h4>
+                    </td>
+                    {% endif %}
+                    <td>
+                        <a href="{{ url_for('admin_bookings_edi',id=i[0]) }}">Mark Booked </a> / 
+                        <a href="{{ url_for('admin_bookings_delete',id=i[0]) }}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    {% endif %}
 
 </body>
+
 </html>

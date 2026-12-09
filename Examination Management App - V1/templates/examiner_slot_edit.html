@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Slot</title>
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
+</head>
+<body>
+    <h2>Edit Slot ID : {{ slot.id }}</h2>
+    <hr>
+    <div class="main">
+        <div class="left">
+            <div class="content-left">
+                <h4>Current Slot Details:</h4>
+                <p>Exam: {{ exam.name }}</p>
+                <p>Date: {{ slot.exam_date }}</p>
+                <p>Start Time: {{ slot.start_time }}</p>
+                <p>End Time: {{ slot.end_time }}</p>
+                <p>Capacity: {{ slot.max_capacity }}</p>
+            </div>
+        </div>
+        <form action="{{ url_for('examiner_slot_edit', slot_id=slot.id) }}" method="post">
+            <h3>New Details:</h3>
+            <div>
+                <label for="exam_date">Date:</label>
+                <input type="date" name="exam_date" id="exam_date">
+            </div>
+            <div>
+                <label for="start_time">Start Time:</label>
+                <input type="time" name="start_time" id="start_time">
+            </div>
+            <div>
+                <label for="end_time">End Time:</label>
+                <input type="time" name="end_time" id="end_time">
+            </div>
+            <div>
+                <label for="max_capacity">Max Capacity:</label>
+                <input type="number" name="max_capacity" id="max_capacity">
+            </div>
+            <div>
+                <input class="btn" type="submit" value="Update">
+                <input class="btn" type="reset" value="Reset">
+                <a href="{{ url_for('examiner_slots', exam_id=slot.exam_id) }}"><button class="btn" type="button">Go Back</button></a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

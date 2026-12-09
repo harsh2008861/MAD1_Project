@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings & Results</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('student_dashboard', username=username, id=id) }}">Dashboard</a>
+        <a href="{{ url_for('student_dashboard_exam', username=username, id=id) }}">Exams</a>
+        <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
+        <a href="{{ url_for('student_logout') }}">Logout</a>
+    </nav>
+
+    <section class="courses">
+        <div class="heading">
+            <h2>Current Bookings</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th>Exam</th>
+                <th>Exam Date</th>
+                <th>Time</th>
+                <th>Booked On</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for b, s, e in active_list %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ e.name if e else '-' }}</td>
+                <td>{{ s.exam_date if s else '-' }}</td>
+                <td>{{ s.start_time }} - {{ s.end_time }}</td>
+                <td>{{ b.booking_date }}</td>
+                <td>{{ e.slot_booking_end or 'Before Exam' }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    <a style="color: red;" href="{{ url_for('student_cancel_booking', username=username, id=id, booking_id=b.id) }}">Cancel</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section class="courses" style="margin-top: 30px;">
+        <div class="heading">
+            <h2>Examination History & Published Results</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th>Exam</th>
+                <th>Exam Date</th>
+                <th>Status</th>
+                <th>Marks</th>
+                <th>Remarks / Feedback</th>
+            </tr>
+            {% for b, s, e in history_list %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ e.name if e else '-' }}</td>
+                <td>{{ s.exam_date if s else '-' }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.marks ~ ' / ' ~ e.max_mark if b.marks is not none else '-' }}</td>
+                <td>{{ b.remarks or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</body>
+</html>

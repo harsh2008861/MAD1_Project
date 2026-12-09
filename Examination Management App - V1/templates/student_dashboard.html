@@ -38,7 +38,7 @@
     <nav>
         <a href="{{ url_for('main') }}"> Home </a>
         <a href="{{ url_for('student_dashboard_exam',id=id,username=username)}}"> Exams </a>
-        <a href="#"> Slots </a>
+        <td><a href="{{ url_for('student_exam_slots', username=name, id=id, exam_id=id) }}">View Slots</a></td>
         <input type="text" placeholder="Search Anything">
         <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
         <a href="{{ url_for('student_logout') }}">Logout</a>
@@ -70,7 +70,7 @@
             <td>{{i.max_mark}}</td>
             <td>{{i.exam_date}}</td>
             <td>{{i.status}}</td>
-            <td><a href="{{ url_for('student_dashboard_rubrik',id=id,username=username,exam_id=i.id) }}">View</a></td>
+           <td><a href="{{ url_for('student_exam_slots', username=username, id=id, exam_id=i.id) }}">View Slots</a></td>
         </tr>
         {% endfor %}
     </table>

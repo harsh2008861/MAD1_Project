@@ -7,28 +7,28 @@
 </head>
 <body>
     <h1>Exam Details:</h1>
-    <table>
+   {% if details %}
+    <table border="1">
         <tr>
             <th>Exam ID</th>
-            <td>{{details.exam_id}}</td>
-        </tr>
-        <tr>
-            <th>Criterian Name</th>
-            <td>{{details.cri_name}}</td>
-        </tr>
-         <tr>
+            <th>Criterion Name</th>
             <th>Maximum Mark</th>
-            <td>{{details.max_mark}}</td>
-        </tr>
-         <tr>
-            <th>Weitage</th>
-            <td>{{details.weitage}}</td>
-        </tr>
-         <tr>
+            <th>Weightage</th>
             <th>Description</th>
-            <td>{{details.description}}</td>
         </tr>
+        {% for d in details %}
+        <tr>
+            <td>{{d.exam_id}}</td>
+            <td>{{d.cri_name}}</td>
+            <td>{{d.max_mark}}</td>
+            <td>{{d.weitage}}</td>
+            <td>{{d.description}}</td>
+        </tr>
+        {% endfor %}
     </table>
+    {% else %}
+    <p>No rubrics added for this exam yet.</p>
+    {% endif %}
     <a href="{{ url_for('student_dashboard',username=username,id=id) }}"><button type="button">Go Back to Dashboard</button></a>
     
     

@@ -3,25 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
     <title>Edit</title>
 </head>
 <body>
 
     <h2>Edit for Exam ID : {{id}}</h2>
-    <div>
+    <hr>
+    <div class="main">
+    <div class="left">
+    <div class="content-left">
         <h4>Current details:</h4>
         <p>Course Code: {{exam.course_id}}</p>
         <p>Name: {{exam.name}}</p>
         <p>Type: {{ exam.type }}</p>
+        <p>Examiner: {{ exam.examiner_id }}</p>
         <p>Duration: {{ exam.duration }}</p>
         <p>Max_mark: {{ exam.max_mark }}</p>
         <p>exam_date: {{exam.exam_date}}</p>
         <p>Status: {{exam.status}}</p>
+        <p>Slot Creation: {{exam.slot_creation_status}}</p>
+      <p>Creation Dates: {{exam.slot_creation_start}} to {{exam.slot_creation_end}}</p>
+      <p>Booking Dates: {{exam.slot_booking_start}} to {{exam.slot_booking_end}}</p>
+    </div>
     </div>
 
     <form action="{{ url_for('admin_exams_edit',id=id) }}" method="post">
+        <h3>New Details:</h3>
         <div>
-            <label for="id">Examid:</label>
+            <label for="id">Exam id:</label>
             <input type="number" name="id" id="id">
         </div>
         <div>
@@ -33,8 +43,18 @@
             <input type="text" name="type" id="type">
         </div>
         <div>
+            <label for="examiner_id">Examiner ID </label>
+            <select name="examiner_id" id="examiner_id">
+                <option value="">Select</option>
+                {% for i in examiners %}
+                <option value="{{i.id}}"> {{i.name}} </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
             <label for="status">Status:</label>
             <select name="status" id="status">
+                <option value="">Select</option>
                 <option default value="Booking Open">Booking Open</option>
                 <option value="Closed">Closed</option>
                 <option value="Completed">Completed</option>
@@ -53,14 +73,37 @@
             <input type="text" name="exam_date" id="exam_date">
         </div>
         <div>
-            <input type="submit" value="Submit">
-            <input type="reset" value="Reset">
-            <a href="{{ url_for('admin_exams')}}"><button type="button">Go Back</button></a>
-
+          <label for="slot_creation_status">Examiner Slot Creation:</label>
+          <select name="slot_creation_status" id="slot_creation_status">
+              <option value="">Select</option>
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+          </select>
+      </div>
+      <div>
+          <label for="slot_creation_start">Slot Creation Start:</label>
+          <input type="date" name="slot_creation_start" id="slot_creation_start">
+      </div>
+      <div>
+          <label for="slot_creation_end">Slot Creation End:</label>
+          <input type="date" name="slot_creation_end" id="slot_creation_end">
+      </div>
+      <div>
+          <label for="slot_booking_start">Slot Booking Start:</label>
+          <input type="date" name="slot_booking_start" id="slot_booking_start">
+      </div>
+      <div>
+          <label for="slot_booking_end">Slot Booking End:</label>
+          <input type="date" name="slot_booking_end" id="slot_booking_end">
+      </div>
+        <div>
+            <input class="btn" type="submit" value="Submit">
+            <input class="btn" type="reset" value="Reset">
+            <a href="{{ url_for('admin_exams')}}"><button class="btn type="button">Go Back</button></a>
         </div>
         
     </form>
-    
+    </div>
 
     
 </body>

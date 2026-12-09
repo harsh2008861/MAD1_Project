@@ -1,11 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Examiner Dash</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+    <style>
+        body a{
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Examiner Dashboard {{ username }}</h1>
+    <nav>
+        <!-- <a href="{{ url_for('examiner_dashboard',username=username,id=id) }}">Home</a> -->
+        <!-- <a href="{{ url_for('admin_courses') }}">Slots</a> -->
+        <a href="{{ url_for('examiner_logout') }}">Logout</a>
+    </nav>
+    <section class="courses">
+    <div class="heading">
+        <h2>Examiner Dashboard</h2>
+    </div>
+        {% if ( exams | length > 0) %}
+
+            <table>
+                <h4 style="text-align: center;">Assigned Exams </h4>
+                <tr>
+                    <th>Exam ID</th>
+                    <th>Exam Name</th>
+                    <th>Exam Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for i in exams %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.exam_date }}</td>
+                    {% if i.status == 'Booking Open' %}
+                    <td>
+                        <h4 style="color:green">{{ i.status }}</h4>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('examiner_booking_close',id=i.id,username=username) }}">Close Booking</a> /
+                        <a href="{{ url_for('examiner_slots', exam_id=i.id) }}">Manage Slots</a> 
+                    </td>
+                    {% else %}
+                    <td>
+                        <h4 style="color:rgb(255, 3, 3)">{{ i.status }}</h4>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('examiner_booking_open',id=i.id,username=username) }}">Open Booking</a> /
+                        <a href="{{ url_for('examiner_slots', exam_id=i.id) }}">Manage Slots</a> 
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <h4 style="text-align: center;">No Exams Assigned</h4>
+
+            {% endif %}
+        </section>
+
+  
+
 </body>
+
 </html>

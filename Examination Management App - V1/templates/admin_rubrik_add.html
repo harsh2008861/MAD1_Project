@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/admin_new.css">
+    <title>Form</title>
+</head>
+<body>
+    <div class="main">
+    <h1>Add Exam Rubriks</h1><hr>
+    <form action="{{ url_for('admin_rubrik_add')}}" method="post">
+        <div>
+            <label for="exam_id">Exam ID:</label>
+            <select name="exam_id" id="exam_id">
+                {% for i in exams %}
+                    <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="cri_name">Criteria Name:</label>
+            <input required type="text" name="cri_name" id="cri_name">
+        </div>
+        <div>
+            <label for="max_mark">Max Marks:</label>
+            <input type="number" name="max_mark" id="max_mark">
+        </div>
+        <div> 
+            <label for="weitage">  Weitage:</label>
+            <input type="number" name="weitage" id="weitage">
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <input type="text" name="description" id="description">
+        </div>
+        
+        <div>
+            <input class="btn" type="submit" value="Add">
+            <input class="btn" type="reset" value="Reset">
+            <a href="{{ url_for('admin_exam_rub') }}"><button class="btn" type="button">Go Back</button></a>
+        </div>
+    </form>
+    </div>
+</body>
+</html>

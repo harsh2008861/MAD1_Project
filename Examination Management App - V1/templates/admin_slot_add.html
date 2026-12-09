@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/admin_new.css">
+    <title>Form</title>
+</head>
+
+<body>
+    <div class="main">
+    <h1>Add New Slot:</h1><hr>
+    <form action="{{ url_for('admin_slots_add')}}" method="post">
+
+        <!-- <div>
+            <label for="id">Slot Id:</label>
+            <input type="number" name="id" id="id">
+        </div> -->
+        <div>
+            <label for="exam_id">Exam Id:</label>
+            <select name="exam_id" id="exam_id">
+                {% for i in exams %}
+                <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="examiner_id">Examiner:</label>
+            <select name="examiner_id" id="examiner_id">
+                {% for i in examiners %}
+                <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label  for="exam_date">Exam_Date:</label>
+            <input required type="date" name="exam_date" id="exam_date">
+        </div>
+
+        <div>
+            <label for="start_time">Start Time</label>
+            <input required type="time" name="start_time" id="start_time">
+        </div>
+
+        <div>
+            <label for="end_time">End Time</label>
+            <input type="time" required name="end_time" id="end_time">
+        </div>
+        <div>
+            <label for="available_seats">Available Seats:</label>
+            <input type="number" name="available_seat" id="available_seats">
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option default value="Booking Open">Booking Open</option>
+                <option default value="Closed">Closed</option>
+                <option default value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <div>
+            <input class="btn" type="submit" value="Add">
+            <input class="btn" type="submit" value="Reset">
+            <a href="{{ url_for('admin_slots') }}"><button class="btn" type="button">Go Back</button></a>
+        </div>
+    </form>
+    </div>
+</body>
+
+</html>

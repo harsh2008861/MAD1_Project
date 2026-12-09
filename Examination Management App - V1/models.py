@@ -1,7 +1,7 @@
 # importing the flask sqlalchemy from the flask_sqlalchemy extension 
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.exc import IntegrityError
-from datetime import datetime,date 
+from datetime import datetime,date,time
 
 # creating the database object 
 db = SQLAlchemy()
@@ -24,9 +24,10 @@ class Examiner(db.Model):
     name = db.Column(db.String(20), nullable=False)
     email = db.Column(db.String(30), nullable=False, unique=True)
     department = db.Column(db.String(10))
-    status = db.Column(db.String(8), default='ACTIVE')
+    status = db.Column(db.String(8), default='DEACTIVE')
     username = db.Column(db.String(30), nullable=False, unique=True)
     password = db.Column(db.String(30), nullable=False)
+
 
 
 
@@ -70,8 +71,10 @@ class Examination(db.Model):
     slot_creation_end = db.Column(db.Date, nullable=True)
     slot_booking_start = db.Column(db.Date, nullable=True)
     slot_booking_end = db.Column(db.Date, nullable=True)
-    status = db.Column(db.String(10), default='Booking Open')
+    status = db.Column(db.String(20), default='Draft')
     exam_date = db.Column(db.Date, nullable=False)
+    examiner_id = db.Column(db.Integer, db.ForeignKey("examiners.id"), nullable=True)
+
     
 
 # Exam_Rubriks 
@@ -93,11 +96,12 @@ class Exam_slot(db.Model):
     id = db.Column(db.Integer, db.Identity(start=5000, increment=1), primary_key=True)
     exam_id = db.Column(db.Integer, db.ForeignKey('exams.id'),nullable=False)
     examiner_id = db.Column(db.Integer, db.ForeignKey('examiners.id'),nullable=False)
-    date = db.Column(db.DateTime)
-    start_time = db.Column(db.DateTime)
-    end_time = db.Column(db.DateTime)
+    exam_date = db.Column(db.Date, db.ForeignKey("exams.exam_date"), nullable=False)
+    start_time = db.Column(db.Time)
+    end_time = db.Column(db.Time)
+    max_capacity = db.Column(db.Integer, default=100)
     available_seat = db.Column(db.Integer, default=100)
-    status = db.Column(db.String(10))
+    status = db.Column(db.String(20), default="Booking Open")
 
 
 # Booking by student
@@ -106,5 +110,7 @@ class Booking(db.Model):
     id = db.Column(db.Integer, db.Identity(start=6000, increment=1),primary_key=True)
     student_id = db.Column(db.Integer,  db.ForeignKey("students.id"), nullable=False)
     slot_id = db.Column(db.Integer,  db.ForeignKey("exam_slot.id"), nullable=False)
-    booking_date = db.Column(db.DateTime, default='datetime.datetime.utcnow()')
-    status = db.Column(db.String(10), default='Booked')
+    booking_date = db.Column(db.Date, default='datetime.datetime.utcnow()')
+    status = db.Column(db.String(10), default='Pending')
+    marks = db.Column(db.Integer, nullable=True)
+    remarks = db.Column(db.String(100), nullable=True)

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reschedule Booking</title>
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
+</head>
+<body>
+    <h2>Reschedule Booking ID : {{id}}</h2>
+    <hr>
+    <div class="main">
+        <div class="left">
+            <div class="content-left">
+                <h4>Current Booking Details:</h4>
+                <p>Booking ID: {{booking.id}}</p>
+                <p>Student ID: {{booking.student_id}}</p>
+                <p>Current Slot ID: {{booking.slot_id}}</p>
+                <p>Booking Date: {{booking.booking_date}}</p>
+                <p>Status: {{booking.status}}</p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('admin_bookings_reschedule', id=id) }}" method="post">
+            <h3>New Details:</h3>
+            <div>
+                <label for="slot_id">New Exam Slot:</label>
+                <select name="slot_id" id="slot_id">
+                    <option value="">Select</option>
+                    {% for s in slots %}
+                    <option value="{{s.id}}">Slot {{s.id}} | Exam {{s.exam_id}} | {{s.exam_date}} ({{s.start_time}} - {{s.end_time}})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="booking_date">New Date:</label>
+                <input type="date" name="booking_date" id="booking_date">
+            </div>
+            <div>
+                <label for="status">Status:</label>
+                <select name="status" id="status">
+                    <option value="">Select</option>
+                    <option value="Booked">Booked</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+            <div>
+                <input class="btn" type="submit" value="Update">
+                <input class="btn" type="reset" value="Reset">
+                <a href="{{ url_for('admin_bookings') }}"><button class="btn" type="button">Go Back</button></a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
