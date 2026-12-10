@@ -3,87 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <style>
-        *{
-            margin: 0;
-            box-sizing: border-box;
-
-        }
-        body nav{
-            padding: 0.5em;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: wheat;
-        }
-        body nav a{
-            margin: 0 1%;
-            border: 1px solid black;
-            border-radius: 5px;
-            padding: 2px;
-            width: 5em;
-            background-color: azure;
-            text-decoration: none;
-            color: black;
-            
-        }
-    </style>
-    
-    
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
 </head>
 <body>
     <nav>
-        <a href="{{ url_for('main') }}"> Home </a>
-        <a href="{{ url_for('student_dashboard_exam',id=id,username=username)}}"> Exams </a>
-        <td><a href="{{ url_for('student_exam_slots', username=name, id=id, exam_id=id) }}">View Slots</a></td>
-        <input type="text" placeholder="Search Anything">
+        <a href="{{ url_for('main') }}">Home</a>
+        <a href="{{ url_for('student_dashboard', username=username, id=id) }}">Dashboard</a>
+        <a href="{{ url_for('student_dashboard_exam', username=username, id=id) }}">Exams</a>
+        <a href="{{ url_for('student_bookings', username=username, id=id) }}">Bookings</a>
         <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
         <a href="{{ url_for('student_logout') }}">Logout</a>
     </nav>
-    
-    
-    <!-- <h1>Hello {{ name }} </h1>
-    <h2>Student ID  : {{ id }}</h2> -->
-   
-<div>
-   <h2>Upcoming Exams </h2>
- <table border="1">
-        <tr>
-            <th>Exam ID</th>
-            <th>Course ID</th>
-            <th>Name</th>
-            <th>Duration</th>
-            <th>Max Mark</th>
-            <th>Exam Date</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-        {% for i in exams %}
-        <tr>
-            <td>{{i.id}}</td>
-            <td>{{i.course_id}}</td>
-            <td>{{i.name}}</td>
-            <td>{{i.duration}}</td>
-            <td>{{i.max_mark}}</td>
-            <td>{{i.exam_date}}</td>
-            <td>{{i.status}}</td>
-           <td><a href="{{ url_for('student_exam_slots', username=username, id=id, exam_id=i.id) }}">View Slots</a></td>
-        </tr>
-        {% endfor %}
-    </table>
-</div>   
 
-
-
-
-
-
-
-
-
-
+    <section class="courses">
+        <div class="heading">
+            <h2>Welcome, {{ username }}</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Exam ID</th>
+                <th>Course ID</th>
+                <th>Exam Name</th>
+                <th>Duration</th>
+                <th>Max Marks</th>
+                <th>Exam Date</th>
+                <th>Status</th>
+                <th>Rubrics</th>
+                <th>Slots</th>
+            </tr>
+            {% for i in exams %}
+            <tr>
+                <td>{{ i.id }}</td>
+                <td>{{ i.course_id }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.duration }}</td>
+                <td>{{ i.max_mark }}</td>
+                <td>{{ i.exam_date }}</td>
+                <td>{{ i.status }}</td>
+                <td><a href="{{ url_for('student_dashboard_rubrik', id=id, username=username, exam_id=i.id) }}">View</a></td>
+                <td><a href="{{ url_for('student_exam_slots', username=username, id=id, exam_id=i.id) }}">View Slots</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
 </body>
 </html>

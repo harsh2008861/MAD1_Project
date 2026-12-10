@@ -3,36 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Examination Rubrics</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
 </head>
 <body>
-    <h1>Exam Details:</h1>
-   {% if details %}
-    <table border="1">
-        <tr>
-            <th>Exam ID</th>
-            <th>Criterion Name</th>
-            <th>Maximum Mark</th>
-            <th>Weightage</th>
-            <th>Description</th>
-        </tr>
-        {% for d in details %}
-        <tr>
-            <td>{{d.exam_id}}</td>
-            <td>{{d.cri_name}}</td>
-            <td>{{d.max_mark}}</td>
-            <td>{{d.weitage}}</td>
-            <td>{{d.description}}</td>
-        </tr>
-        {% endfor %}
-    </table>
-    {% else %}
-    <p>No rubrics added for this exam yet.</p>
-    {% endif %}
-    <a href="{{ url_for('student_dashboard',username=username,id=id) }}"><button type="button">Go Back to Dashboard</button></a>
-    
-    
-    
-    
+    <nav>
+        <a href="{{ url_for('main') }}">Home</a>
+        <a href="{{ url_for('student_dashboard', username=username, id=id) }}">Dashboard</a>
+        <a href="{{ url_for('student_dashboard_exam', username=username, id=id) }}">Exams</a>
+        <a href="{{ url_for('student_bookings', username=username, id=id) }}">Bookings</a>
+        <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
+        <a href="{{ url_for('student_logout') }}">Logout</a>
+    </nav>
+
+    <section class="courses">
+        <div class="heading">
+            <h2>Examination Rubrics</h2>
+        </div>
+        {% if details %}
+        <table>
+            <tr>
+                <th>Exam ID</th>
+                <th>Criterion Name</th>
+                <th>Maximum Mark</th>
+                <th>Weightage</th>
+                <th>Description</th>
+            </tr>
+            {% for d in details %}
+            <tr>
+                <td>{{ d.exam_id }}</td>
+                <td>{{ d.cri_name }}</td>
+                <td>{{ d.max_mark }}</td>
+                <td>{{ d.weitage ~ '%' if d.weitage is not none else '-' }}</td>
+                <td>{{ d.description or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div>
+            <p>No rubrics added for this exam yet.</p>
+        </div>
+        {% endif %}
+        <div>
+            <a href="{{ url_for('student_dashboard', username=username, id=id) }}"><button type="button">Go Back</button></a>
+        </div>
+    </section>
 </body>
 </html>

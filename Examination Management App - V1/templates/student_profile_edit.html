@@ -3,52 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit details </title>
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="/static/css/admin_edit.css">
 </head>
 <body>
-
-    <form action="{{ url_for('student_profile_edit', id=id) }}" method="post">
-        <h3>Enter the new details</h3>
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" name="name" id="name">
-        </div>
-        <div>
-            <label for="email">Email:</label>
-            <input type="text" name="email" id="email">
-        </div>
-        <div>
-            <label for="number">Number:</label>
-            <input type="text" name="number" id="number">
-        </div>
-        <div>
-            <label for="course">Course:</label>
-            <select name="course" id="course">
-                {% for i in courses %}
-                <option value="{{i.code}}">{{i.name}}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <div>
-            <label for="username">Username:</label>
-            <input type="text" name="username" id="username">
-        </div>
-        <div>
-            <label for="password">Password:</label>
-            <input type="text" name="password" id="password">
+    <h2>Edit Profile — Student ID : {{ id }}</h2>
+    <hr>
+    <div class="main">
+        <div class="left">
+            <div class="content-left">
+                <h4>Update Instructions:</h4>
+                <p>Fill in only the fields you want to change.</p>
+                <p>Leave any field blank to keep your existing value.</p>
+            </div>
         </div>
 
-        <div>
-            <input type="submit" value="Update">
-            <input type="reset" value="Reset form">
-            <a href="{{ url_for('student_profile',id=id) }}"><button type="button">Go back</button></a>
-        </div>
-        
+        <form action="{{ url_for('student_profile_edit', id=id) }}" method="post">
+            <h3>New Details:</h3>
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" maxlength="20" placeholder="New Name">
+            </div>
+            <div>
+                <label for="course">Course:</label>
+                <select name="course" id="course" style="width: 200px; height: 1.8em; border-radius: 5px;">
+                    <option value="">Select</option>
+                    {% for c in courses %}
+                    <option value="{{ c.code }}">{{ c.code }} - {{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" maxlength="30" placeholder="New Email">
+            </div>
+            <div>
+                <label for="number">Phone Number:</label>
+                <input type="text" name="number" id="number" maxlength="10" placeholder="New Number">
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" maxlength="30" placeholder="New Password">
+            </div>
+            <div>
+                <input class="btn" type="submit" value="Update">
+                <input class="btn" type="reset" value="Reset">
+                <a href="{{ url_for('student_profile', id=id) }}"><button class="btn" type="button">Go Back</button></a>
+            </div>
         </form>
-    
-    
-    
-    
-    
+    </div>
 </body>
 </html>

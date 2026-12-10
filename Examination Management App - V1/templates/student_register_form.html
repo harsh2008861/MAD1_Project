@@ -1,55 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="/static/css/admin_login.css">
-
-    <title>Student Login </title>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="/static/css/admin_login.css">
 </head>
-
 <body>
-    <div class="container">
-        <h2>Student form</h2>
-        <form action="{{ url_for('student_register')}}" method="POST">
+    <div class="container" style="height: auto; padding-bottom: 15px;">
+        <h2>Student Registration</h2>
+        <form action="{{ url_for('student_register') }}" method="post">
             <div>
-                <label for="name">Name:</label>
-                <input type="text" name="name" id="name" placeholder="full name">
+                <label for="name">Name</label>
+                <input required type="text" name="name" id="name" maxlength="20" placeholder="Full Name">
             </div>
             <div>
-                <label for="email">Email:</label>
-                <input type="email" name="email" id="email" placeholder="email">
-            </div>
-            <div>
-                <label for="number">Number:</label>
-                <input name='number' type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Mobile Number ">
-
-            </div>
-            <div>
-                <label for="course">Course:</label>
-                <select name="course" id="course">
-                    <option value="None">Select</option>
-                    {% for i in courses %}
-                    <option value="{{i.code}}">{{i.name}}</option>
+                <label for="course">Course</label>
+                <select required name="course" id="course" style="width: 70%; border-radius: 5px;">
+                    <option value="">Select Course</option>
+                    {% for c in courses %}
+                    <option value="{{ c.code }}">{{ c.code }} - {{ c.name }}</option>
                     {% endfor %}
                 </select>
             </div>
             <div>
-                <label for="username">Username:</label>
-                <input type="text" name="username" id="username" placeholder="Username">
+                <label for="email">Email</label>
+                <input required type="email" name="email" id="email" maxlength="30" placeholder="Email">
             </div>
             <div>
-                <label for="password">Password:</label>
-                <input type="text" name="password" id="password" placeholder="Password">
+                <label for="number">Phone Number</label>
+                <input required type="text" name="number" id="number" maxlength="10" placeholder="10-digit Number">
             </div>
             <div>
-                <button type="submit" name="action" value="register_student">Register</button>
-                <button type="reset">Reset </button>
+                <label for="username">Username</label>
+                <input required type="text" name="username" id="username" maxlength="30" placeholder="Username">
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input required type="password" name="password" id="password" maxlength="30" placeholder="Password">
+            </div>
+            <div>
+                <button type="submit">Register</button>
+                <a href="{{ url_for('student_login') }}"><button type="button">Go Back</button></a>
             </div>
         </form>
     </div>
-
 </body>
-
 </html>

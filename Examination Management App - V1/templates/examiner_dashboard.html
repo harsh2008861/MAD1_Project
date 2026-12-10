@@ -14,10 +14,11 @@
 </head>
 
 <body>
-    <nav>
-        <!-- <a href="{{ url_for('examiner_dashboard',username=username,id=id) }}">Home</a> -->
-        <!-- <a href="{{ url_for('admin_courses') }}">Slots</a> -->
-        <a href="{{ url_for('examiner_logout') }}">Logout</a>
+    
+     <nav>
+    <a href="{{ url_for('main') }}">Home</a>
+    <a href="{{ url_for('examiner_dashboard', id=id, username=username) }}">Dashboard</a>
+    <a href="{{ url_for('examiner_logout') }}">Logout</a>
     </nav>
     <section class="courses">
     <div class="heading">

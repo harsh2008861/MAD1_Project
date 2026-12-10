@@ -8,12 +8,16 @@
 </head>
 <body>
     <nav>
-        <a href="{{ url_for('examiner_slots', exam_id=exam.id) }}">Back to Slots</a>
+        <a href="{{ url_for('main') }}">Home</a>
+        {% if examiner is defined and examiner %}
+        <a href="{{ url_for('examiner_dashboard', id=examiner.id, username=examiner.name) }}">Dashboard</a>
+        {% endif %}
         <a href="{{ url_for('examiner_logout') }}">Logout</a>
     </nav>
+
     <section class="courses">
         <div class="heading">
-            <h2>Booked Students — {{ exam.name }} (Slot {{ slot.id }})</h2>
+            <h2>Booked Students — {{ exam.name }} (Slot #{{ slot.id }})</h2>
         </div>
         <table>
             <tr>
@@ -24,25 +28,26 @@
                 <th>Booking Date</th>
                 <th>Status</th>
                 <th>Marks</th>
-                <th>Remarks</th>
                 <th>Action</th>
             </tr>
             {% for b, stu in booked_list %}
             <tr>
                 <td>{{ b.id }}</td>
-                <td>{{ stu.id }}</td>
-                <td>{{ stu.name }}</td>
-                <td>{{ stu.email }}</td>
+                <td>{{ stu.id if stu else b.student_id }}</td>
+                <td>{{ stu.name if stu else 'Deleted Student' }}</td>
+                <td>{{ stu.email if stu else '-' }}</td>
                 <td>{{ b.booking_date }}</td>
                 <td>{{ b.status }}</td>
                 <td>{{ b.marks if b.marks is not none else '-' }}</td>
-                <td>{{ b.remarks or '-' }}</td>
                 <td>
                     <a href="{{ url_for('examiner_evaluate', booking_id=b.id) }}">Evaluate</a>
                 </td>
             </tr>
             {% endfor %}
         </table>
+        <div>
+            <a href="{{ url_for('examiner_slots', exam_id=exam.id) }}"><button type="button">Back to Slots</button></a>
+        </div>
     </section>
 </body>
 </html>

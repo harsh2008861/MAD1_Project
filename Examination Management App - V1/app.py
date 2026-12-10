@@ -97,7 +97,7 @@ def admin_dashboard():
 # logout feature for the admin 
 @app.route("/admin_logout")
 def admin_logout():
-	session.pop("admin_id")
+	session.pop("admin_id",None)
 	return redirect(url_for("admin_login"))
 
 # activating the examiners
@@ -223,7 +223,7 @@ def admin_exams():
 			exams = Examination.query.filter(Examination.name.ilike(f'%{q}%')).all()
 	else:
 		exams = Examination.query.all()
-		total = len(exams)
+	total = len(exams)
 	return render_template('admin_exams.html',exam_table=exams,total=total)
 
 
@@ -239,25 +239,24 @@ def admin_exams_add():
 		status = request.form['status']
 		exam_date = request.form['exam_date']
 		examiner = request.form['examiner']
-		slot_creation_status = request.form['slot_creation_status']
 		sc_start = request.form.get('slot_creation_start')
 		sc_end = request.form.get('slot_creation_end')
 		sb_start = request.form.get('slot_booking_start')
 		sb_end = request.form.get('slot_booking_end')
-		slot_creation_start = date.fromisoformat(sc_start)
-		slot_creation_end = date.fromisoformat(sc_end)
-		slot_booking_start = date.fromisoformat(sb_start)
-		slot_booking_end = date.fromisoformat(sb_end)
+		slot_creation_start = date.fromisoformat(sc_start) if sc_start else None
+		slot_creation_end = date.fromisoformat(sc_end) if sc_end else None
+		slot_booking_start = date.fromisoformat(sb_start) if sb_start else None
+		slot_booking_end = date.fromisoformat(sb_end) if sb_end else None
 
 		# checking the uniqueness
 		name = name.upper()
 		duration = str(duration) + 'hrs'
-		exam_date = date.fromisoformat(exam_date)
+		exam_date = date.fromisoformat(exam_date) if date else None
 		fil = Examination.query.filter_by(name=name).first()
 		if fil:
 			return f'Name `{name}` already exist'
 		else:
-			db.session.add(Examination(course_id=course_id,name=name,examiner_id=examiner,type=type.upper(),duration=duration,max_mark=max_mark,status=status.title(),slot_creation_status=slot_creation_status,slot_creation_start=slot_creation_start,slot_creation_end=slot_creation_end,slot_booking_start=slot_booking_start,slot_booking_end=slot_booking_end,exam_date=exam_date))
+			db.session.add(Examination(course_id=course_id,name=name,examiner_id=examiner,type=type.upper(),duration=duration,max_mark=max_mark,status=status.title(),slot_creation_start=slot_creation_start,slot_creation_end=slot_creation_end,slot_booking_start=slot_booking_start,slot_booking_end=slot_booking_end,exam_date=exam_date))
 			db.session.commit()
 			return redirect(url_for('admin_exams_add'))
 
@@ -275,6 +274,9 @@ def admin_exams_delete(id):
 	db.session.delete(obj)
 	db.session.commit()
 	return redirect(url_for('admin_exams'))
+
+
+
 
 # editing the exams details
 @app.route("/admin/dashboard/exams/edit/<id>",methods=['GET','POST'])
@@ -299,19 +301,20 @@ def admin_exams_edit(id):
 	examiners = Examiner.query.all()
 	return render_template('admin_exams_edit.html',examiners = examiners,id=id,exam=exam_row)
 
-@app.route("/admin/dashboard/exams/toggle_creation/")
-def admin_exams_toggle_creation(id):
-	obj = db.session.get(Examination, id)
-	obj.slot_creation_status = 'Closed' if obj.slot_creation_status == 'Open' else 'Open'
-	db.session.commit()
-	return redirect(url_for('admin_exams'))
+# # toggling the open and close button on the exams
+# @app.route("/admin/dashboard/exams/toggle_creation/<id>")
+# def admin_exams_toggle_creation(id):
+# 	obj = db.session.get(Examination, id)
+# 	obj.slot_creation_status = 'Closed' if obj.slot_creation_status == 'Open' else 'Open'
+# 	db.session.commit()
+# 	return redirect(url_for('admin_exams'))
 
-@app.route("/admin/dashboard/exams/toggle_booking/")
-def admin_exams_toggle_booking(id):
-	obj = db.session.get(Examination, id)
-	obj.status = 'Closed' if obj.status == 'Booking Open' else 'Booking Open'
-	db.session.commit()
-	return redirect(url_for('admin_exams'))
+# @app.route("/admin/dashboard/exams/toggle_booking/<id>")
+# def admin_exams_toggle_booking(id):
+# 	obj = db.session.get(Examination, id)
+# 	obj.status = 'Closed' if obj.status == 'Booking Open' else 'Booking Open'
+# 	db.session.commit()
+# 	return redirect(url_for('admin_exams'))
 
 
 
@@ -327,7 +330,7 @@ def admin_students():
 			student = Student.query.filter(Student.name.ilike(f'%{q}%')).all()
 	else:
 		student = Student.query.all()
-		total = len(student)
+	total = len(student)
 	return render_template('admin_students.html',student_table=student,total=total)
 
 
@@ -399,7 +402,7 @@ def admin_examiners():
 			examiner = Examiner.query.filter(Examiner.name.ilike(f'%{q}%')).all()
 	else:
 		examiner = Examiner.query.all()
-		total = len(examiner)
+	total = len(examiner)
 	return render_template('admin_examiners.html',examiner_table=examiner,total=total)
 	
 # adding the examiners
@@ -591,7 +594,7 @@ def admin_bookings():
 			data = Booking.query.join(Student).filter(Student.name.ilike(f'%{q}%')).all()
 	else:
 		data = Booking.query.all()
-		total = len(data)
+	total = len(data)
 	return render_template('admin_bookings.html',data=data,total=total)
 
 #adding the new entry in booking list 
@@ -860,6 +863,8 @@ def examiner_slot_del(slot_id):
 def examiner_slot_bookings(slot_id):
 	if 'examiner_id' not in session:
 		return redirect(url_for('examiner_login'))
+	
+	examiner = db.session.get(Examiner, session['examiner_id'])
 	slot = db.session.get(Exam_slot, slot_id)
 	exam = db.session.get(Examination, slot.exam_id)
 	bookings = Booking.query.filter_by(slot_id=slot_id).all()
@@ -869,7 +874,7 @@ def examiner_slot_bookings(slot_id):
 		stu = db.session.get(Student, b.student_id)
 		booked_list.append((b, stu))
 
-	return render_template('examiner_slot_bookings.html', slot=slot, exam=exam, booked_list=booked_list)
+	return render_template('examiner_slot_bookings.html', slot=slot, exam=exam, booked_list=booked_list,examiner=examiner)
 
 
 # Evaluate student using examination rubrics
@@ -1010,7 +1015,7 @@ def student_dashboard_exam(username,id):
 	elif status_filter:
 		exam = Examination.query.filter_by(status=status_filter).all()
 
-	return render_template("student_dashboard_exam.html",exams=exam,name=username,id=id)
+	return render_template("student_dashboard_exam.html",exams=exam,name=username,username=username,id=id)
 
 
 
@@ -1108,7 +1113,7 @@ def student_cancel_booking(username, id, booking_id):
 
 
 # upcoming exam view tab open the rubriks
-@app.route('/students/dashboard/<username>/<id>/<exam_id>')
+@app.route('/students/dashboard/<username>/<id>/<int:exam_id>')
 def student_dashboard_rubrik(id,username,exam_id):
 
 	# getting all the informations from the rubrik

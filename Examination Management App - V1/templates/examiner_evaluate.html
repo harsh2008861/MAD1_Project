@@ -3,41 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluate Student</title>
+    <title>Evaluate Candidate</title>
     <link rel="stylesheet" href="/static/css/admin_edit.css">
 </head>
 <body>
-    <h2>Evaluate Student : {{ student.name }}</h2>
+    <h2>Evaluate Candidate — {{ exam.name }}</h2>
     <hr>
     <div class="main">
         <div class="left">
             <div class="content-left">
                 <h4>Candidate Details:</h4>
-                <p>Booking ID: {{ booking.id }}</p>
-                <p>Student ID: {{ student.id }}</p>
-                <p>Name: {{ student.name }}</p>
-                <p>Exam: {{ exam.name }} (Max: {{ exam.max_mark }})</p>
-                <p>Current Marks: {{ booking.marks if booking.marks is not none else 'Not Evaluated' }}</p>
-                <p>Current Remarks: {{ booking.remarks or '-' }}</p>
+                <p><strong>Student:</strong> {{ student.name if student else booking.student_id }}</p>
+                <p><strong>Course:</strong> {{ student.course if student else '-' }}</p>
+                <p><strong>Exam Date:</strong> {{ slot.exam_date }}</p>
+                <p><strong>Slot Time:</strong> {{ slot.start_time }} - {{ slot.end_time }}</p>
+                <p><strong>Exam Max Marks:</strong> {{ exam.max_mark }}</p>
             </div>
         </div>
+
         <form action="{{ url_for('examiner_evaluate', booking_id=booking.id) }}" method="post">
-            <h3>Examination Rubrics:</h3>
-            {% for r in rubrics %}
-            <div>
-                <label for="rub_{{ r.id }}">{{ r.cri_name }} (Max: {{ r.max_mark }}, Weight: {{ r.weitage }}%):</label>
-                <input required type="number" min="0" max="{{ r.max_mark }}" name="marks">
-            </div>
-            {% endfor %}
-            <div>
-                <label for="remarks">Remarks:</label>
-                <input type="text" name="remarks" id="remarks" placeholder="Enter feedback/remarks">
-            </div>
-            <div>
-                <input class="btn" type="submit" value="Submit Evaluation">
-                <input class="btn" type="reset" value="Reset">
-                <a href="{{ url_for('examiner_slot_bookings', slot_id=slot.id) }}"><button class="btn" type="button">Go Back</button></a>
-            </div>
+            <h3>Rubric Evaluation:</h3>
+            {% if rubrics %}
+                {% for r in rubrics %}
+                <div>
+                    <label>{{ r.cri_name }} (Max: {{ r.max_mark }}, Weight: {{ r.weitage or 0 }}%):</label>
+                    <input required type="number" min="0" max="{{ r.max_mark }}" name="marks">
+                </div>
+                {% endfor %}
+                <div>
+                    <label for="remarks">Remarks:</label>
+                    <input type="text" name="remarks" id="remarks" maxlength="100" value="{{ booking.remarks or '' }}" placeholder="Enter feedback/remarks">
+                </div>
+                <div>
+                    <input class="btn" type="submit" value="Submit Evaluation">
+                    <input class="btn" type="reset" value="Reset">
+                    <a href="{{ url_for('examiner_slot_bookings', slot_id=slot.id) }}"><button class="btn" type="button">Go Back</button></a>
+                </div>
+            {% else %}
+                <p>No rubrics added for this exam yet. Ask Admin to add rubrics first.</p>
+                <div>
+                    <a href="{{ url_for('examiner_slot_bookings', slot_id=slot.id) }}"><button class="btn" type="button">Go Back</button></a>
+                </div>
+            {% endif %}
         </form>
     </div>
 </body>

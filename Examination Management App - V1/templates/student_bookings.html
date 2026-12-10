@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Bookings & Results</title>
     <link rel="stylesheet" href="/static/css/admin_dashboard.css">
-
 </head>
 <body>
     <nav>
+        <a href="{{ url_for('main') }}">Home</a>
         <a href="{{ url_for('student_dashboard', username=username, id=id) }}">Dashboard</a>
         <a href="{{ url_for('student_dashboard_exam', username=username, id=id) }}">Exams</a>
+        <a href="{{ url_for('student_bookings', username=username, id=id) }}">Bookings</a>
         <a href="{{ url_for('student_profile', id=id) }}">Profile</a>
         <a href="{{ url_for('student_logout') }}">Logout</a>
     </nav>
@@ -35,9 +36,9 @@
                 <td>{{ b.id }}</td>
                 <td>{{ e.name if e else '-' }}</td>
                 <td>{{ s.exam_date if s else '-' }}</td>
-                <td>{{ s.start_time }} - {{ s.end_time }}</td>
+                <td>{{ (s.start_time ~ ' - ' ~ s.end_time) if s else '-' }}</td>
                 <td>{{ b.booking_date }}</td>
-                <td>{{ e.slot_booking_end or 'Before Exam' }}</td>
+                <td>{{ (e.slot_booking_end or 'Before Exam') if e else '-' }}</td>
                 <td>{{ b.status }}</td>
                 <td>
                     <a style="color: red;" href="{{ url_for('student_cancel_booking', username=username, id=id, booking_id=b.id) }}">Cancel</a>
@@ -47,7 +48,7 @@
         </table>
     </section>
 
-    <section class="courses" style="margin-top: 30px;">
+    <section class="courses">
         <div class="heading">
             <h2>Examination History & Published Results</h2>
         </div>
@@ -66,7 +67,7 @@
                 <td>{{ e.name if e else '-' }}</td>
                 <td>{{ s.exam_date if s else '-' }}</td>
                 <td>{{ b.status }}</td>
-                <td>{{ b.marks ~ ' / ' ~ e.max_mark if b.marks is not none else '-' }}</td>
+                <td>{{ (b.marks ~ ' / ' ~ e.max_mark) if (b.marks is not none and e) else (b.marks if b.marks is not none else '-') }}</td>
                 <td>{{ b.remarks or '-' }}</td>
             </tr>
             {% endfor %}
